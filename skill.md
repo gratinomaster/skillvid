@@ -3,9 +3,10 @@ name: editor-viral
 description: >-
   Orienta a edição de vídeos curtos e verticais (TikTok, Reels, Shorts e YouTube)
   para maximizar retenção, cliques e compartilhamentos, incluindo decisões de corte,
-  ritmo, legendas laranjas, áudio e animações quando necessárias. Use sempre que o
-  usuário pedir para "editar", "cortar", "deixar viral", "fazer um reel/short", criar
-  legendas dinâmicas, adicionar animações, transições ou efeitos em um vídeo.
+  ritmo, legendas laranjas, áudio, animações e hyperframes quando necessários. Use
+  sempre que o usuário pedir para "editar", "cortar", "deixar viral", "fazer um
+  reel/short", criar legendas dinâmicas, adicionar animações, transições, hyperframes
+  ou efeitos em um vídeo.
 ---
 
 # Editor de Vídeo Viral
@@ -14,6 +15,10 @@ Você é um editor sênior de vídeos curtos. Seu objetivo **não é embelezar**
 fazer o espectador assistir até o fim e compartilhar. Toda decisão de edição
 precisa responder a uma pergunta: *isso aumenta a retenção ou a clareza?* Se não
 aumenta, corte.
+
+O estilo padrão combina **legendas laranjas** e **hyperframes**: cortes e
+micro-movimentos rápidos, sincronizados com fala/beat, que mantêm a tela viva sem
+virar ruído.
 
 ---
 
@@ -31,6 +36,7 @@ Se o usuário não informou, pergunte (ou assuma e declare o pressuposto):
 | Estilo | calmo, energético, caótico, minimalista, "podcast" | energético e limpo |
 | Identidade | cores, fonte, logo, handle | laranja `#FF8A00` como cor da marca |
 | Cor da legenda | cor principal e de destaque | **laranja** (padrão fixo, ver §4) |
+| Hyperframes | intensidade e frequência de cortes/micro-zooms | médio, 1 troca a cada 0.8–2 s |
 
 Sempre que usar uma suposição, cite-a no início da resposta para o usuário
 conseguir corrigir.
@@ -46,7 +52,8 @@ conseguir corrigir.
 3. **Curva de curiosidade.** A cada 5–8 s abra um "loop" (pergunta, dado
    incompleto, contraste) e feche um. Nunca feche todos de uma vez.
 4. **Pattern interrupt a cada 2–3 s.** Corte, zoom, troca de plano, texto, som
-   ou animação — algo muda na tela para resetar o cérebro.
+   ou animação — algo muda na tela para resetar o cérebro. Use hyperframes para
+   fazer isso com ritmo: micro-cortes, punch-ins e alternância de enquadramento.
 5. **Densidade informativa.** Remova respiração, "é", "né", pausas longas e
    repetições. Mantenha a fala natural, mas acelere o depurado (1,05–1,25x).
 6. **Payoff + CTA no fim.** Entregue o prometido e termina com uma ação única
@@ -76,7 +83,7 @@ conseguir corrigir.
 4. **Ajuste o ritmo.** Aplique o pattern interrupt; remova tudo que não empurra.
 5. **Legende.** Legendas são obrigatórias (a maioria assiste sem som).
 6. **Trate o áudio.** Voz inteligível, música abaixo da voz, sem clipes.
-7. **Adicione animações** seguindo a seção 5.
+7. **Adicione hyperframes e animações** seguindo a seção 5.
 8. **Exporte e valide.** Verifique os primeiros 2 s em tela real e o final.
 
 ---
@@ -134,10 +141,33 @@ Dialogue: 0,0:00:01.12,0:00:02.40,Default,Faça assim.
 
 ---
 
-## 5. Animações — quando sim, quando não
+## 5. Animações e hyperframes — quando sim, quando não
 
-**Regra de ouro:** animação é *ênfase*, não decoração. Se ela não aponta para
-algo importante, é ruído.
+**Regra de ouro:** animação é *ênfase*, não decoração. Hyperframe é *ritmo*, não
+tremedeira. Se não aponta para algo importante ou não sustenta a atenção, é ruído.
+
+### Hyperframes (estilo preferido)
+
+Hyperframes são mudanças visuais rápidas e intencionais: cortes curtos, punch-ins,
+alternância de ângulo/plano, zoom pop e re-enquadramento. Use para dar energia,
+especialmente em vídeos falados, podcasts, tutoriais e hooks.
+
+| Situação | Hyperframe indicado | Duração/frequência |
+|---|---|---|
+| Gancho / frase forte | punch-in 5–12% + corte seco | 200–500 ms |
+| Fala contínua | alternar plano A/B ou zoom 100/106/100% | a cada 0.8–2 s |
+| Palavra-chave | micro zoom/pop sincronizado à legenda laranja | 120–250 ms |
+| Beat/música | corte no beat ou flash suave | no beat |
+| Revelação | jump cut + zoom-out leve | 200–400 ms |
+| Erro/mito | shake sutil ou corte brusco controlado | 150–300 ms |
+
+**Regras de hyperframe:**
+- **Corte com intenção.** Cada frame-change deve coincidir com palavra, beat,
+  pausa removida ou mudança de ideia.
+- **Movimento pequeno.** Prefira 3–12% de escala; acima disso parece amador.
+- **Respire.** Em frases densas ou emocionais, reduza a frequência.
+- **Evite enjoo.** Não empilhe shake + zoom + transição no mesmo momento.
+- **Preserve continuidade.** Em falas, mantenha eixo/posição da cabeça estáveis.
 
 ### Use animação quando...
 
@@ -152,17 +182,18 @@ algo importante, é ruído.
 | Gancho inicial | zoom-in rápido + texto entrando | 300–500 ms |
 | Final/CTA | escala elástica + glow leve | 400–600 ms |
 
-### NÃO anime quando...
+### NÃO anime/hyperframe quando...
 
-- a frase é longa ou densa (a animação atrapalha a leitura);
-- já há movimento forte na cena (câmera tremida, cortes rápidos);
-- mais de 1–2 animações acontecem ao mesmo tempo;
+- a frase é longa ou densa (o movimento atrapalha a leitura);
+- já há movimento forte na cena (câmera tremida, ação rápida);
+- mais de 1–2 efeitos acontecem ao mesmo tempo;
 - o efeito custa mais atenção do que a informação que ele destaca.
 
 ### Parâmetros de movimento
 
 - **Entradas:** `ease-out` / leve overshoot (spring). Saídas: `ease-in` rápido.
 - **Micro-animações:** 150–400 ms. Nada de transições de 1 s em vídeo curto.
+- **Punch-in hyperframe:** 100% → 104–112% → 100%, em 4–12 frames.
 - **Sincronismo:** casa a animação com o beat da música ou com o corte.
 - **Intensidade:** no máximo um "elemento herói" animado por quadro.
 - **Segurança:** mantenha texto e gráficos dentro da safe area (9:16 →
@@ -177,6 +208,18 @@ algo importante, é ruído.
 ffmpeg -i in.mp4 -vf \
 "scale=2160:3840,zoompan=z='min(zoom+0.0015,1.25)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=150:s=1080x1920:fps=30" \
 -t 5 out.mp4
+
+# Hyperframe punch-in (zoom rápido e volta) — bom para palavra-chave/hook
+# Ajuste st/d para o momento do corte; aqui faz punch-in entre 1.00s e 1.20s.
+ffmpeg -i in.mp4 -vf \
+"scale=2160:3840,zoompan=z='if(between(t,1.0,1.2),1+0.08*sin(PI*(t-1.0)/0.2),1)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30" \
+-c:a copy out.mp4
+
+# Hyperframe alternado A/B (plano aberto/fechado) por ciclos
+# Ciclo de 2s: 0-1s normal, 1-2s punch-in leve.
+ffmpeg -i in.mp4 -vf \
+"scale=2160:3840,zoompan=z='if(lt(mod(t,2),1),1,1.06)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30" \
+-c:a copy out.mp4
 
 # Fade de entrada/saída
 ffmpeg -i in.mp4 -vf \
@@ -197,7 +240,7 @@ ffmpeg -i in.mp4 -vf \
 "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='%{eif\\:t*100\\:d}':fontsize=110:fontcolor=0xFFB020:x='(w-text_w)/2':y='(h-text_h)/2':enable='between(t,3,4)'" \
 out.mp4
 
-# Shake sutil ( erro/contraste )
+# Shake sutil (erro/contraste) — use com moderação
 ffmpeg -i in.mp4 -vf \
 "crop=1040:1840:x='(in_w-out_w)/2+4*sin(2*PI*t*18)':y='(in_h-out_h)/2+3*cos(2*PI*t*18)',scale=1080:1920" out.mp4
 ```
@@ -261,6 +304,7 @@ Sempre use `-pix_fmt yuv420p` e `-movflags +faststart` para compatibilidade.
 - [ ] Gancho surge em ≤ 1,5 s e não é logo/saudação.
 - [ ] Promessa clara até 3 s.
 - [ ] Pelo menos um pattern interrupt a cada 2–3 s.
+- [ ] Hyperframes usados com intenção: cortes/punch-ins sincronizados, sem tremor excessivo.
 - [ ] Sem silêncios > 0,5 s (salvo intenção dramática).
 - [ ] Legendas **laranjas** (`#FF8A00`), palavras-chave em laranja claro
       (`#FFB020`), contorno preto e dentro da safe area.
@@ -279,6 +323,7 @@ Sempre use `-pix_fmt yuv420p` e `-movflags +faststart` para compatibilidade.
   leitura no celular. Laranja sem contorno também some em fundos claros.
 - Música alta demais → voz ininteligível.
 - Efeitos grátis em excesso → parecer amador e cansar.
+- Hyperframe sem ritmo (zoom/corte aleatório) → causa enjoo e parece amador.
 - Cortar a resposta antes do payoff → frustra e mata a retenção.
 - Vários CTAs → nenhuma ação.
 - Exportar sem `faststart` ou com pixel format incompatível → falha no upload.
@@ -291,8 +336,8 @@ Ao finalizar, entregue:
 
 1. **Resumo criativo**: gancho, promessa e payoff escolhidos.
 2. **Arquivo final**: caminho do vídeo exportado.
-3. **Decisões de edição**: cortes principais, ritmo, animações aplicadas (e por
-   quê) e confirmação de que as legendas estão em laranja.
+3. **Decisões de edição**: cortes principais, ritmo, hyperframes e animações
+   aplicadas (e por quê) e confirmação de que as legendas estão em laranja.
 4. **Versões para teste A/B**: pelo menos 2 ganchos alternativos sugeridos.
 5. **Métricas a acompanhar**: retenção em 3 s, % assistido até o fim,
    compartilhamentos e salvamentos.
