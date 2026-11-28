@@ -161,6 +161,17 @@ especialmente em vídeos falados, podcasts, tutoriais e hooks.
 | Revelação | jump cut + zoom-out leve | 200–400 ms |
 | Erro/mito | shake sutil ou corte brusco controlado | 150–300 ms |
 
+### Intensidade do hyperframe (escolha antes de editar)
+
+| Nível | Cadência | O que usar | Quando |
+|---|---|---|---|
+| Leve | 1 mudança a cada 2–3 s | corte seco + punch-in de 3–5% | ensino, emocional, dados densos |
+| **Médio (padrão)** | 1 mudança a cada 0.8–2 s | punch-in 5–8%, alternância A/B, pop na palavra-chave | falas, podcast, tutoriais, hooks |
+| Pesado | 1 mudança a cada 0.3–0.8 s | corte no beat + zoom 8–12% + flash curto | energia alta, montagem musical, meme |
+
+Nunca ultrapasse o nível médio em frases longas: movimento demais destrói a
+leitura da legenda laranja.
+
 **Regras de hyperframe:**
 - **Corte com intenção.** Cada frame-change deve coincidir com palavra, beat,
   pausa removida ou mudança de ideia.
@@ -205,20 +216,21 @@ especialmente em vídeos falados, podcasts, tutoriais e hooks.
 
 ```bash
 # Zoom-in progressivo (Ken Burns) — bom para gancho e fotos
+# d=1 preserva o ritmo original; on = frame de saída (150 frames ≈ 5s a 30fps).
 ffmpeg -i in.mp4 -vf \
-"scale=2160:3840,zoompan=z='min(zoom+0.0015,1.25)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=150:s=1080x1920:fps=30" \
+"scale=2160:3840,zoompan=z='min(1+on*0.00167,1.25)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30" \
 -t 5 out.mp4
 
 # Hyperframe punch-in (zoom rápido e volta) — bom para palavra-chave/hook
-# Ajuste st/d para o momento do corte; aqui faz punch-in entre 1.00s e 1.20s.
+# ot = timestamp de saída em segundos; aqui faz punch-in entre 1.00s e 1.20s.
 ffmpeg -i in.mp4 -vf \
-"scale=2160:3840,zoompan=z='if(between(t,1.0,1.2),1+0.08*sin(PI*(t-1.0)/0.2),1)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30" \
+"scale=2160:3840,zoompan=z='if(between(ot,1.0,1.2),1+0.08*sin(PI*(ot-1.0)/0.2),1)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30" \
 -c:a copy out.mp4
 
 # Hyperframe alternado A/B (plano aberto/fechado) por ciclos
 # Ciclo de 2s: 0-1s normal, 1-2s punch-in leve.
 ffmpeg -i in.mp4 -vf \
-"scale=2160:3840,zoompan=z='if(lt(mod(t,2),1),1,1.06)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30" \
+"scale=2160:3840,zoompan=z='if(lt(mod(ot,2),1),1,1.06)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30" \
 -c:a copy out.mp4
 
 # Fade de entrada/saída
@@ -244,6 +256,11 @@ out.mp4
 ffmpeg -i in.mp4 -vf \
 "crop=1040:1840:x='(in_w-out_w)/2+4*sin(2*PI*t*18)':y='(in_h-out_h)/2+3*cos(2*PI*t*18)',scale=1080:1920" out.mp4
 ```
+
+> Memória `zoompan`: use `ot` (timestamp de saída, em segundos) ou `on`
+> (número do frame de saída) nas expressões — **`t` não existe nesse filtro**.
+> Mantenha `d=1`; valores maiores repetem cada frame de entrada e transformam
+> o clipe em câmera lenta. `drawtext` e `crop`, sim, aceitam `t`.
 
 Para animações mais ricas (escala elástica de texto, máscaras, sublinhado
 desenhado), renderize o elemento em PNG com fundo transparente e anime com
