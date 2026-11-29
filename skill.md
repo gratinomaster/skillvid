@@ -37,6 +37,16 @@ virar ruído.
 
 Se uma decisão não aumenta retenção ou clareza, corte.
 
+### Árvore de decisão rápida
+
+1. **É fala?** → legenda **laranja** obrigatória, sincronizada, 1–3 palavras por bloco.
+2. **A frase é curta e tem peso** (gancho, número, revelação, contraste)? → aplique
+   **hyperframe** (punch-in/corte no beat) e, se o ponto merecer destaque, **uma**
+   animação de 150–600 ms. Uma coisa por vez.
+3. **A frase é longa/densa ou a cena já tem movimento?** → sem animação; reduza o
+   hyperframe e deixe a legenda laranja limpa fazer o trabalho.
+4. **Não aumenta retenção nem clareza?** → corte.
+
 ---
 
 ## 1. Antes de editar — levante o brief
