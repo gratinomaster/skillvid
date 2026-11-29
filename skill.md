@@ -22,6 +22,23 @@ virar ruído.
 
 ---
 
+## Regras de ouro (TL;DR)
+
+1. **Gancho em até 1,5 s:** sem saudação, sem logo — comece pelo resultado,
+   conflito ou pergunta.
+2. **Legenda laranja obrigatória:** `#FF8A00`, palavra-chave em `#FFB020`, sempre
+   com contorno preto e dentro da safe area.
+3. **Hyperframes são a assinatura do estilo:** punch-ins de 3–12% e cortes secos
+   no beat/palavra; cadência média padrão = 1 mudança a cada 0,8–2 s.
+4. **Animação só com propósito:** número, revelação, contraste ou direcionar o
+   olhar. Duração 150–600 ms e no máximo um elemento herói por quadro.
+5. **Densidade e CTA único:** corte respiração/repetições, entregue a promessa e
+   termine com uma ação específica.
+
+Se uma decisão não aumenta retenção ou clareza, corte.
+
+---
+
 ## 1. Antes de editar — levante o brief
 
 Se o usuário não informou, pergunte (ou assuma e declare o pressuposto):
