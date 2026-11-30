@@ -102,11 +102,21 @@ conseguir corrigir.
 ## 3. Workflow de edição (execute nesta ordem)
 
 1. **Analise a fonte.** Duração, falas, silêncios, melhores momentos, erros.
-   Use `ffprobe` e, se disponível, transcrição (Whisper) para marcar timestamps.
+   Use `ffprobe` e, se disponível, transcrição (Whisper) para marcar timestamps:
+   ```bash
+   ffprobe -v error -show_entries \
+     format=duration:stream=index,codec_type,width,height,r_frame_rate \
+     -of json in.mp4
+   ```
 2. **Escolha o gancho.** Priorize a frase mais surpreendente — mesmo que esteja
    no meio ou no final do material. Reordene sem medo.
 3. **Monte o corte bruto (rough cut).** Apenas cortes e ordem. Sem efeitos.
-   Valide a história antes de gastar tempo em acabamento.
+   Valide a história antes de gastar tempo em acabamento. Registre o plano de
+   corte antes de partir para o acabamento:
+
+   | # | início | fim | o que acontece | por que entra | legenda / hyperframe |
+   |---|---|---|---|---|---|
+   | 1 | 00:00 | 00:01.5 | gancho | frase mais forte | punch-in + legenda laranja |
 4. **Ajuste o ritmo.** Aplique o pattern interrupt; remova tudo que não empurra.
 5. **Legende.** Legendas são obrigatórias (a maioria assiste sem som).
 6. **Trate o áudio.** Voz inteligível, música abaixo da voz, sem clipes.
@@ -285,9 +295,10 @@ ffmpeg -i in.mp4 -vf \
 ```
 
 > Memória `zoompan`: use `ot` (timestamp de saída, em segundos) ou `on`
-> (número do frame de saída) nas expressões — **`t` não existe nesse filtro**.
-> Mantenha `d=1`; valores maiores repetem cada frame de entrada e transformam
-> o clipe em câmera lenta. `drawtext` e `crop`, sim, aceitam `t`.
+> (número do frame de saída) para sincronizar cortes e punch-ins — `t` é o
+> timestamp de **entrada** e não acompanha bem quadros repetidos. Mantenha
+> `d=1`; valores maiores repetem cada frame de entrada e transformam o clipe em
+> câmera lenta. `drawtext` e `crop`, sim, aceitam `t`.
 
 Para animações mais ricas (escala elástica de texto, máscaras, sublinhado
 desenhado), renderize o elemento em PNG com fundo transparente e anime com
@@ -356,7 +367,11 @@ Sempre use `-pix_fmt yuv420p` e `-movflags +faststart` para compatibilidade.
 - [ ] Animações têm propósito, duração curta e não competem entre si.
 - [ ] Payoff entrega o que a promessa anunciou.
 - [ ] CTA único e específico.
-- [ ] Exportado em H.264/yuv420p, testado no celular em tela cheia.
+- [ ] Exportado em H.264/yuv420p, testado no celular em tela cheia:
+      ```bash
+      ffprobe -v error -show_entries format=duration,size:stream=codec_name,pix_fmt \
+        -of default=nw=1 out.mp4
+      ```
 
 ---
 
