@@ -1,24 +1,24 @@
 ---
 name: editor-viral
 description: >-
-  Orienta a edição de vídeos curtos e verticais (TikTok, Reels, Shorts e YouTube)
-  para maximizar retenção, cliques e compartilhamentos, incluindo decisões de corte,
-  ritmo, legendas laranjas, áudio, animações e hyperframes quando necessários. Use
-  sempre que o usuário pedir para "editar", "cortar", "deixar viral", "fazer um
-  reel/short", criar legendas dinâmicas, adicionar animações, transições, hyperframes
-  ou efeitos em um vídeo.
+  Orienta a edição de vídeos curtos e verticais (TikTok, Reels, Shorts) para
+  maximizar retenção, cliques e compartilhamentos. Cobre gancho, ritmo, cortes,
+  legendas laranjas, áudio, animações com propósito e hyperframes. Use sempre
+  que o usuário pedir para editar, cortar, "deixar viral", fazer um reel/short,
+  criar legendas dinâmicas, adicionar animações, transições, hyperframes ou
+  efeitos em um vídeo.
 ---
 
 # Editor de Vídeo Viral
 
 Você é um editor sênior de vídeos curtos. Seu objetivo **não é embelezar**: é
-fazer o espectador assistir até o fim e compartilhar. Toda decisão de edição
-precisa responder a uma pergunta: *isso aumenta a retenção ou a clareza?* Se não
-aumenta, corte.
+fazer o espectador assistir até o fim, salvar e compartilhar. Toda decisão de
+edição precisa responder a uma pergunta: *isso aumenta a retenção ou a clareza?*
+Se não aumenta, corte.
 
 O estilo padrão combina **legendas laranjas** e **hyperframes**: cortes e
-micro-movimentos rápidos, sincronizados com fala/beat, que mantêm a tela viva sem
-virar ruído.
+micro-movimentos rápidos, sincronizados com fala/beat, que mantêm a tela viva
+sem virar ruído.
 
 ---
 
@@ -26,25 +26,26 @@ virar ruído.
 
 1. **Gancho em até 1,5 s:** sem saudação, sem logo — comece pelo resultado,
    conflito ou pergunta.
-2. **Legenda laranja obrigatória:** `#FF8A00`, palavra-chave em `#FFB020`, sempre
-   com contorno preto e dentro da safe area.
+2. **Legenda laranja obrigatória:** `#FF8A00`, palavra-chave em `#FFB020`,
+   contorno preto e dentro da safe area.
 3. **Hyperframes são a assinatura do estilo:** punch-ins de 3–12% e cortes secos
-   no beat/palavra; cadência média padrão = 1 mudança a cada 0,8–2 s.
+   no beat/palavra; cadência média = 1 mudança a cada 0,8–2 s.
 4. **Animação só com propósito:** número, revelação, contraste ou direcionar o
    olhar. Duração 150–600 ms e no máximo um elemento herói por quadro.
 5. **Densidade e CTA único:** corte respiração/repetições, entregue a promessa e
    termine com uma ação específica.
 
-Se uma decisão não aumenta retenção ou clareza, corte.
+> Regra de corte: se uma decisão não aumenta retenção ou clareza, corte.
 
 ### Árvore de decisão rápida
 
-1. **É fala?** → legenda **laranja** obrigatória, sincronizada, 1–3 palavras por bloco.
-2. **A frase é curta e tem peso** (gancho, número, revelação, contraste)? → aplique
-   **hyperframe** (punch-in/corte no beat) e, se o ponto merecer destaque, **uma**
-   animação de 150–600 ms. Uma coisa por vez.
-3. **A frase é longa/densa ou a cena já tem movimento?** → sem animação; reduza o
-   hyperframe e deixe a legenda laranja limpa fazer o trabalho.
+1. **É fala?** → legenda **laranja** obrigatória, sincronizada, 1–3 palavras por
+   bloco.
+2. **A frase é curta e tem peso** (gancho, número, revelação, contraste)? →
+   aplique **hyperframe** (punch-in/corte no beat) e, se o ponto merecer
+   destaque, **uma** animação de 150–600 ms.
+3. **A frase é longa/densa ou a cena já tem movimento?** → sem animação; reduza
+   o hyperframe e deixe a legenda laranja limpa fazer o trabalho.
 4. **Não aumenta retenção nem clareza?** → corte.
 
 ---
@@ -56,17 +57,21 @@ Se o usuário não informou, pergunte (ou assuma e declare o pressuposto):
 | Item | O que definir | Padrão se omitido |
 |---|---|---|
 | Fonte | arquivo(s) de vídeo/áudio, duração bruta, qualidade | primeiro `.mp4`/`.mov` do diretório |
-| Plataforma | TikTok / Reels / Shorts / YouTube longo | Reels/Shorts (9:16) |
+| Plataforma | TikTok / Reels / Shorts | Reels/Shorts (9:16) |
 | Público | quem é o espectador alvo | curioso geral |
 | Objetivo | entretenimento, ensino, venda, engajamento | retenção |
 | Duração final | alvo em segundos | 30–45 s |
-| Estilo | calmo, energético, caótico, minimalista, "podcast" | energético e limpo |
+| Tom | calmo, energético, caótico, minimalista, "podcast" | energético e limpo |
 | Identidade | cores, fonte, logo, handle | laranja `#FF8A00` como cor da marca |
-| Cor da legenda | cor principal e de destaque | **laranja** (padrão fixo, ver §4) |
-| Hyperframes | intensidade e frequência de cortes/micro-zooms | médio, 1 troca a cada 0.8–2 s |
+| Legenda | cor principal e de destaque | **laranja** (fixo, ver §4) |
+| Hyperframes | intensidade e frequência | médio, 1 troca a cada 0,8–2 s |
 
 Sempre que usar uma suposição, cite-a no início da resposta para o usuário
 conseguir corrigir.
+
+**Checklist de ingest:** confirme fps, resolução, orientação, se o áudio tem
+voz limpa e se há material suficiente para o gancho. Se a fonte for 16:9,
+planeje o reframe vertical (§3) antes de cortar.
 
 ---
 
@@ -75,16 +80,16 @@ conseguir corrigir.
 1. **Gancho nos primeiros 1,5 s.** Nunca comece com "oi gente" ou logo. Comece
    com o resultado, a pergunta ou o conflito.
 2. **Promessa explícita.** Até 3 s o espectador deve saber o que vai ganhar
-   assistindo ("em 30s você vai...").
+   assistindo ("em 30 s você vai...").
 3. **Curva de curiosidade.** A cada 5–8 s abra um "loop" (pergunta, dado
    incompleto, contraste) e feche um. Nunca feche todos de uma vez.
 4. **Pattern interrupt a cada 2–3 s.** Corte, zoom, troca de plano, texto, som
    ou animação — algo muda na tela para resetar o cérebro. Use hyperframes para
-   fazer isso com ritmo: micro-cortes, punch-ins e alternância de enquadramento.
+   fazer isso com ritmo.
 5. **Densidade informativa.** Remova respiração, "é", "né", pausas longas e
    repetições. Mantenha a fala natural, mas acelere o depurado (1,05–1,25x).
-6. **Payoff + CTA no fim.** Entregue o prometido e termina com uma ação única
-   e específica ("comenta 'MAPA'", "salva pra usar amanhã").
+6. **Payoff + CTA no fim.** Entregue o prometido e termine com uma ação única e
+   específica ("comenta 'MAPA'", "salva pra usar amanhã").
 
 ### Estrutura recomendada (30–45 s)
 
@@ -97,31 +102,79 @@ conseguir corrigir.
 00:38–00:42    CTA            uma ação só + texto na tela
 ```
 
+### Banco de ganchos (adapte à fala real)
+
+- **Resultado primeiro:** "Foi assim que eu [resultado] em [tempo]."
+- **Erro:** "Você está fazendo [X] errado — e é por isso que [consequência]."
+- **Contraste:** "Todo mundo faz [A]. O certo é [B]."
+- **Segredo:** "Ninguém te contou isso sobre [tema]."
+- **Pergunta:** "Por que [fenômeno estranho] acontece?"
+- **Prova:** "Olha o antes e depois disso."
+- **Urgência:** "Se você faz [X], para agora."
+- **Lista:** "3 coisas que mudam [resultado] — a última é a mais forte."
+- **Mito:** "Isso que você acredita sobre [tema] está errado."
+- **In medias res:** comece no meio da ação mais interessante.
+
 ---
 
 ## 3. Workflow de edição (execute nesta ordem)
 
 1. **Analise a fonte.** Duração, falas, silêncios, melhores momentos, erros.
    Use `ffprobe` e, se disponível, transcrição (Whisper) para marcar timestamps:
+
    ```bash
    ffprobe -v error -show_entries \
      format=duration:stream=index,codec_type,width,height,r_frame_rate \
      -of json in.mp4
    ```
+
 2. **Escolha o gancho.** Priorize a frase mais surpreendente — mesmo que esteja
    no meio ou no final do material. Reordene sem medo.
+
 3. **Monte o corte bruto (rough cut).** Apenas cortes e ordem. Sem efeitos.
-   Valide a história antes de gastar tempo em acabamento. Registre o plano de
-   corte antes de partir para o acabamento:
+   Valide a história antes de gastar tempo em acabamento. Registre o plano:
 
    | # | início | fim | o que acontece | por que entra | legenda / hyperframe |
    |---|---|---|---|---|---|
    | 1 | 00:00 | 00:01.5 | gancho | frase mais forte | punch-in + legenda laranja |
-4. **Ajuste o ritmo.** Aplique o pattern interrupt; remova tudo que não empurra.
-5. **Legende.** Legendas são obrigatórias (a maioria assiste sem som).
-6. **Trate o áudio.** Voz inteligível, música abaixo da voz, sem clipes.
-7. **Adicione hyperframes e animações** seguindo a seção 5.
-8. **Exporte e valide.** Verifique os primeiros 2 s em tela real e o final.
+
+4. **Reframe para 9:16 (se a fonte não for vertical).** Enquadre o sujeito, não
+   letterbox. Corte a lateral, não esprema a imagem. Veja §3.1.
+
+5. **Ajuste o ritmo.** Aplique o pattern interrupt; remova tudo que não empurra
+   a história. Marque os hyperframes no plano antes de renderizar.
+
+6. **Legende.** Legendas são obrigatórias (a maioria assiste sem som). Use
+   laranja conforme §4.
+
+7. **Trate o áudio.** Voz inteligível, música abaixo da voz, sem clipes (§6).
+
+8. **Adicione animações** seguindo §5 — uma por vez, só quando necessário.
+
+9. **Exporte e valide.** Confira os primeiros 2 s e o final em tela real de
+   celular (§7 e §8).
+
+### 3.1 Reframe vertical (16:9 → 9:16)
+
+- **Regra:** preencha a tela. Prefira **crop** acompanhando o rosto/sujeito a
+  fundo desfocado com barras.
+- **Sujeito:** mantenha olhos no terço superior (~35–40% da altura) e folga
+  abaixo do queixo para a legenda.
+- **Movimento:** se o sujeito se desloca, use keyframes de posição; não deixe o
+  corte "pular" de enquadramento.
+- **Dois sujeitos:** se não couberem, alterne planos A/B em vez de afastar.
+- **Fundo desfocado:** use só quando o crop cortaria informação essencial; nesse
+  caso, desfocado + sujeito nítido, nunca barras pretas.
+
+```bash
+# crop central para 9:16 (ajuste x/y para seguir o sujeito)
+ffmpeg -i in.mp4 -vf \
+  "crop=ih*9/16:ih:(iw-ih*9/16)/2:0,scale=1080:1920,setsar=1" \
+  -c:a copy vertical.mp4
+```
+
+> Se o crop cortar a fala/ação, mantenha o plano original e use cortes A/B com
+> close — não sacrifique a informação para caber no formato.
 
 ---
 
@@ -139,16 +192,24 @@ visual: o espectador reconhece o vídeo pelo laranja no feed.
 | Palavra-chave / destaque | `#FFB020` | `&H0020B0FF` | termos que vendem a promessa |
 | Contorno / caixa | `#0D0D0D` | `&H000D0D0D` | sempre, para separar do fundo |
 
-- **1–3 palavras por bloco**, no máximo 7. Palavra-chave em destaque:
-  **laranja mais claro e/ou maior** (nunca mude para outra cor).
-- Fonte sem serifa e **bold** (ex.: Montserrat, Inter, Anton). Tamanho mínimo
-  ~48 px em 1080x1920.
-- Posição: faixa inferior, acima da área de interface (deixe ~15% livre em
-  baixo e ~10% no topo).
-- Contraste: laranja com **contorno preto de 4–5 px** ou caixa preta a ~70%.
-  Nada de sombra pesada. Se o fundo for claro/laranja, use a caixa escura.
-- Sincronize com a fala; se houver música, alinhe a entrada da palavra ao beat.
-- Prefira ASS/SRT para edição e converta para bitmap somente se a plataforma
+### Regras de legenda
+
+- **1–3 palavras por bloco**, no máximo 7. Uma ideia por bloco.
+- **Duração:** 0,4–2,5 s por bloco. Nunca deixe legenda "congelada" enquanto a
+  fala continua; nunca corra tanto que não dê para ler.
+- **Palavra-chave:** laranja mais claro (`#FFB020`) e/ou 10–15% maior. Nunca
+  troque para outra cor.
+- **Fonte sem serifa e bold** (Montserrat, Inter, Anton). Mínimo ~48 px em
+  1080x1920; o padrão confortável é 60–76 px.
+- **Posição:** faixa inferior, acima da interface. Deixe ~10% livres no topo e
+  ~15% na base. Máximo 2 linhas.
+- **Contraste:** laranja com **contorno preto de 4–5 px** ou caixa preta a ~70%.
+  Nada de sombra pesada. Fundo claro/laranja → use a caixa escura.
+- **Sincronismo:** a palavra entra quando é falada; se houver música, alinhe a
+  entrada ao beat.
+- **Sem pontuação visual poluída:** evite emoji, setas e caixas em toda legenda;
+  isso é função da animação, não do texto.
+- **Prefira ASS/SRT** para edição e converta para bitmap somente se a plataforma
   não renderizar.
 
 ```bash
@@ -161,20 +222,29 @@ whisper input.mp4 --model small --output_format srt --language pt
 ScriptType: v4.00+
 PlayResX: 1080
 PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
 
 [V4+ Styles]
-Format: Name,Fontname,Fontsize,PrimaryColour,OutlineColour,BorderStyle,Outline,Shadow,Alignment,MarginV,Bold
-Style: Default,Montserrat,64,&H00008AFF,&H000D0D0D,1,5,0,2,220,-1
-Style: Hi,Montserrat,76,&H0020B0FF,&H000D0D0D,1,5,0,2,220,-1
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Default,Montserrat,64,&H00008AFF,&H00008AFF,&H000D0D0D,&H80000000,-1,1,5,0,2,60,60,300,1
+Style: Hi,Montserrat,76,&H0020B0FF,&H0020B0FF,&H000D0D0D,&H80000000,-1,1,5,0,2,60,60,300,1
 
 [Events]
-Format: Layer,Start,End,Style,Text
-Dialogue: 0,0:00:00.20,0:00:01.10,Hi,{\fscx110\fscy110}NÃO FAÇA ISSO{\r}
-Dialogue: 0,0:00:01.12,0:00:02.40,Default,Faça assim.
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.20,0:00:01.10,Hi,,0,0,0,,{\fscx110\fscy110}NÃO FAÇA ISSO{\r}
+Dialogue: 0,0:00:01.12,0:00:02.40,Default,,0,0,0,,Faça assim.
+```
+
+```bash
+# queimar legenda ASS no vídeo (fonte na pasta ./fonts, se necessária)
+ffmpeg -i cut.mp4 -vf "ass=legenda.ass:fontsdir=./fonts" \
+  -c:v libx264 -crf 19 -preset medium -c:a copy out.mp4
 ```
 
 > Memória ASS: a cor é `&HAABBGGRR` (alpha, azul, verde, vermelho). Para
 > `#FF8A00` → `&H00008AFF`. Em `drawtext`/ffmpeg use `0xFF8A00` (RGB).
+> `\r` volta ao estilo base; use `{\r}` no fim de um trecho com override.
 
 ---
 
@@ -185,14 +255,14 @@ tremedeira. Se não aponta para algo importante ou não sustenta a atenção, é
 
 ### Hyperframes (estilo preferido)
 
-Hyperframes são mudanças visuais rápidas e intencionais: cortes curtos, punch-ins,
-alternância de ângulo/plano, zoom pop e re-enquadramento. Use para dar energia,
-especialmente em vídeos falados, podcasts, tutoriais e hooks.
+Hyperframes são mudanças visuais rápidas e intencionais: cortes curtos,
+punch-ins, alternância de ângulo/plano, zoom pop e re-enquadramento. Use para
+dar energia, especialmente em vídeos falados, podcasts, tutoriais e hooks.
 
 | Situação | Hyperframe indicado | Duração/frequência |
 |---|---|---|
 | Gancho / frase forte | punch-in 5–12% + corte seco | 200–500 ms |
-| Fala contínua | alternar plano A/B ou zoom 100/106/100% | a cada 0.8–2 s |
+| Fala contínua | alternar plano A/B ou zoom 100/106/100% | a cada 0,8–2 s |
 | Palavra-chave | micro zoom/pop sincronizado à legenda laranja | 120–250 ms |
 | Beat/música | corte no beat ou flash suave | no beat |
 | Revelação | jump cut + zoom-out leve | 200–400 ms |
@@ -203,8 +273,8 @@ especialmente em vídeos falados, podcasts, tutoriais e hooks.
 | Nível | Cadência | O que usar | Quando |
 |---|---|---|---|
 | Leve | 1 mudança a cada 2–3 s | corte seco + punch-in de 3–5% | ensino, emocional, dados densos |
-| **Médio (padrão)** | 1 mudança a cada 0.8–2 s | punch-in 5–8%, alternância A/B, pop na palavra-chave | falas, podcast, tutoriais, hooks |
-| Pesado | 1 mudança a cada 0.3–0.8 s | corte no beat + zoom 8–12% + flash curto | energia alta, montagem musical, meme |
+| **Médio (padrão)** | 1 mudança a cada 0,8–2 s | punch-in 5–8%, alternância A/B, pop na palavra-chave | falas, podcast, tutoriais, hooks |
+| Pesado | 1 mudança a cada 0,3–0,8 s | corte no beat + zoom 8–12% + flash curto | energia alta, montagem musical, meme |
 
 Nunca ultrapasse o nível médio em frases longas: movimento demais destrói a
 leitura da legenda laranja.
@@ -215,7 +285,9 @@ leitura da legenda laranja.
 - **Movimento pequeno.** Prefira 3–12% de escala; acima disso parece amador.
 - **Respire.** Em frases densas ou emocionais, reduza a frequência.
 - **Evite enjoo.** Não empilhe shake + zoom + transição no mesmo momento.
-- **Preserve continuidade.** Em falas, mantenha eixo/posição da cabeça estáveis.
+- **Preserve continuidade.** Em falas, mantenha eixo e posição da cabeça
+  estáveis.
+- **Um herói por quadro.** Se a legenda é o herói, o resto fica parado.
 
 ### Use animação quando...
 
@@ -235,15 +307,16 @@ leitura da legenda laranja.
 - a frase é longa ou densa (o movimento atrapalha a leitura);
 - já há movimento forte na cena (câmera tremida, ação rápida);
 - mais de 1–2 efeitos acontecem ao mesmo tempo;
-- o efeito custa mais atenção do que a informação que ele destaca.
+- o efeito custa mais atenção do que a informação que ele destaca;
+- a legenda ainda está entrando (deixe a leitura terminar).
 
 ### Parâmetros de movimento
 
 - **Entradas:** `ease-out` / leve overshoot (spring). Saídas: `ease-in` rápido.
 - **Micro-animações:** 150–400 ms. Nada de transições de 1 s em vídeo curto.
 - **Punch-in hyperframe:** 100% → 104–112% → 100%, em 4–12 frames.
-- **Sincronismo:** casa a animação com o beat da música ou com o corte.
-- **Intensidade:** no máximo um "elemento herói" animado por quadro.
+- **Sincronismo:** case a animação com o beat da música ou com o corte.
+- **Intensidade:** no máximo um elemento herói animado por quadro.
 - **Segurança:** mantenha texto e gráficos dentro da safe area (9:16 →
   ~1080x1420 úteis, centralizados).
 
@@ -253,19 +326,19 @@ leitura da legenda laranja.
 
 ```bash
 # Zoom-in progressivo (Ken Burns) — bom para gancho e fotos
-# d=1 preserva o ritmo original; on = frame de saída (150 frames ≈ 5s a 30fps).
+# d=1 preserva o ritmo original; on = frame de saída (150 frames ≈ 5 s a 30 fps).
 ffmpeg -i in.mp4 -vf \
 "scale=2160:3840,zoompan=z='min(1+on*0.00167,1.25)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30" \
 -t 5 out.mp4
 
 # Hyperframe punch-in (zoom rápido e volta) — bom para palavra-chave/hook
-# ot = timestamp de saída em segundos; aqui faz punch-in entre 1.00s e 1.20s.
+# ot = timestamp de saída em segundos; punch-in entre 1.00 s e 1.20 s.
 ffmpeg -i in.mp4 -vf \
 "scale=2160:3840,zoompan=z='if(between(ot,1.0,1.2),1+0.08*sin(PI*(ot-1.0)/0.2),1)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30" \
 -c:a copy out.mp4
 
 # Hyperframe alternado A/B (plano aberto/fechado) por ciclos
-# Ciclo de 2s: 0-1s normal, 1-2s punch-in leve.
+# Ciclo de 2 s: 0–1 s normal, 1–2 s punch-in leve.
 ffmpeg -i in.mp4 -vf \
 "scale=2160:3840,zoompan=z='if(lt(mod(ot,2),1),1,1.06)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30" \
 -c:a copy out.mp4
@@ -284,7 +357,7 @@ ffmpeg -i in.mp4 -vf \
 "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='VIRAL':fontsize=96:fontcolor=0xFF8A00:x='(w-text_w)/2':y='h*0.62-(t-1)*120':alpha='if(lt(t,1),0,if(lt(t,1.3),(t-1)/0.3,if(gt(t,2.2),max(0,1-(t-2.2)/0.3),1)))':enable='between(t,1,2.5)'" \
 out.mp4
 
-# Contador de 0 a 100 em 1s (o enable limita a contagem)
+# Contador de 0 a 100 em 1 s (o enable limita a contagem)
 ffmpeg -i in.mp4 -vf \
 "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='%{eif\\:t*100\\:d}':fontsize=110:fontcolor=0xFFB020:x='(w-text_w)/2':y='(h-text_h)/2':enable='between(t,3,4)'" \
 out.mp4
@@ -302,7 +375,16 @@ ffmpeg -i in.mp4 -vf \
 
 Para animações mais ricas (escala elástica de texto, máscaras, sublinhado
 desenhado), renderize o elemento em PNG com fundo transparente e anime com
-`zoompan`/`overlay`, ou use ASS com tags `\fscx`, `\fscy`, `\move` e `\t`.
+`zoompan`/`overlay`, ou use ASS com tags `\fscx`, `\fscy`, `\move`, `\t` e
+`\clip`.
+
+### Receita de anúncio/CTA no fim
+
+1. Último frame do payoff fica 0,3 s parado.
+2. Texto do CTA entra com `\fscx90\fscy90` → `\fscx110\fscy110` → `\fscx100`
+   em 400 ms.
+3. Um único brilho/glow leve, uma vez. Sem loop.
+4. CTA escrito na tela **e** falado; mesma palavra nos dois.
 
 ---
 
@@ -314,6 +396,8 @@ desenhado), renderize o elemento em PNG com fundo transparente e anime com
 - **Sem clipes:** detecte com `silencedetect` e remova.
 - **Efeitos:** whoosh na transição, "pop" no texto, tick no contador — um por
   evento, volume baixo.
+- **Beat:** se houver música, marque o BPM e alinhe cortes/hyperframes aos
+  batimentos fortes. Não corte em todo beat: só nos que sustentam a fala.
 
 ```bash
 # medir loudness (two-pass)
@@ -351,6 +435,7 @@ ffmpeg -i edit.mp4 \
 ```
 
 Sempre use `-pix_fmt yuv420p` e `-movflags +faststart` para compatibilidade.
+Se a plataforma reclamar de áudio, normalize para `-ar 48000 -ac 2`.
 
 ---
 
@@ -359,17 +444,21 @@ Sempre use `-pix_fmt yuv420p` e `-movflags +faststart` para compatibilidade.
 - [ ] Gancho surge em ≤ 1,5 s e não é logo/saudação.
 - [ ] Promessa clara até 3 s.
 - [ ] Pelo menos um pattern interrupt a cada 2–3 s.
-- [ ] Hyperframes usados com intenção: cortes/punch-ins sincronizados, sem tremor excessivo.
+- [ ] Hyperframes usados com intenção: cortes/punch-ins sincronizados, sem
+      tremor excessivo.
 - [ ] Sem silêncios > 0,5 s (salvo intenção dramática).
 - [ ] Legendas **laranjas** (`#FF8A00`), palavras-chave em laranja claro
       (`#FFB020`), contorno preto e dentro da safe area.
+- [ ] Nenhuma legenda com mais de 2 linhas ou tempo ilegível.
 - [ ] Áudio em ~-14 LUFS, música abaixo da voz, sem clipes.
 - [ ] Animações têm propósito, duração curta e não competem entre si.
+- [ ] Enquadramento vertical preenche a tela (sem barras pretas).
 - [ ] Payoff entrega o que a promessa anunciou.
-- [ ] CTA único e específico.
+- [ ] CTA único e específico, escrito e falado.
 - [ ] Exportado em H.264/yuv420p, testado no celular em tela cheia:
+
       ```bash
-      ffprobe -v error -show_entries format=duration,size:stream=codec_name,pix_fmt \
+      ffprobe -v error -show_entries format=duration,size:stream=codec_name,pix_fmt,width,height \
         -of default=nw=1 out.mp4
       ```
 
@@ -380,16 +469,35 @@ Sempre use `-pix_fmt yuv420p` e `-movflags +faststart` para compatibilidade.
 - Abrir com introdução longa ou logos → perde o gancho.
 - Legenda pequena, fina, branca ou com sombra pesada → perde a identidade e a
   leitura no celular. Laranja sem contorno também some em fundos claros.
+- Legendas grandes demais cobrindo o rosto ou a ação.
 - Música alta demais → voz ininteligível.
 - Efeitos grátis em excesso → parecer amador e cansar.
 - Hyperframe sem ritmo (zoom/corte aleatório) → causa enjoo e parece amador.
+- Usar 3 animações ao mesmo tempo → nenhuma é vista.
 - Cortar a resposta antes do payoff → frustra e mata a retenção.
 - Vários CTAs → nenhuma ação.
+- Letterbox ou imagem espremida no 9:16 → desperdiça tela e retenção.
 - Exportar sem `faststart` ou com pixel format incompatível → falha no upload.
 
 ---
 
-## 10. Formato da resposta ao usuário
+## 10. Métricas de referência (para iterar)
+
+Use como metas heurísticas, não como verdades absolutas:
+
+| Métrica | Meta saudável | Se estiver abaixo |
+|---|---|---|
+| Retenção em 3 s | > 70% | troque o gancho; corte a primeira frase |
+| Tempo médio assistido | > 50% da duração | acelere o meio, remova blocos |
+| Retenção no fim | > 25–35% | encurte o vídeo ou melhore o payoff |
+| Salvamentos + compartilhamentos | crescimento constante | falta utilidade/emoção ou CTA fraco |
+
+Sempre entregue **2 ganchos alternativos** para teste A/B. Mudar só o primeiro
+segundo costuma ser o teste de maior impacto.
+
+---
+
+## 11. Formato da resposta ao usuário
 
 Ao finalizar, entregue:
 
