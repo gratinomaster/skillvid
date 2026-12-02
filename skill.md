@@ -20,6 +20,18 @@ O estilo padrão combina **legendas laranjas** e **hyperframes**: cortes e
 micro-movimentos rápidos, sincronizados com fala/beat, que mantêm a tela viva
 sem virar ruído.
 
+## Como usar esta skill (copie e cole)
+
+> Edite `[arquivo]` para Reels/Shorts em 9:16, 30–45 s seguindo a skill
+> `editor-viral`: gancho em até 1,5 s, promessa até 3 s, legendas laranjas
+> `#FF8A00` (destaque `#FFB020`), hyperframes no nível médio sincronizados à
+> fala/beat, animações curtas só em números, revelações e CTA. Remova silêncios
+> e repetições, normalize a voz e entregue o mp4 final com 2 ganchos
+> alternativos para teste A/B.
+
+Se o pedido for só "deixar viral", adote os padrões da tabela da §1 e **declare
+as suposições antes de começar** para o usuário poder corrigir.
+
 ---
 
 ## Regras de ouro (TL;DR)
