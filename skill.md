@@ -206,7 +206,8 @@ visual: o espectador reconhece o vídeo pelo laranja no feed.
 
 ### Regras de legenda
 
-- **1–3 palavras por bloco**, no máximo 7. Uma ideia por bloco.
+- **1–3 palavras por bloco** (até 7 em casos raros). Uma ideia por bloco e no
+  máximo 2 linhas.
 - **Duração:** 0,4–2,5 s por bloco. Nunca deixe legenda "congelada" enquanto a
   fala continua; nunca corra tanto que não dê para ler.
 - **Palavra-chave:** laranja mais claro (`#FFB020`) e/ou 10–15% maior. Nunca
@@ -331,6 +332,25 @@ leitura da legenda laranja.
 - **Intensidade:** no máximo um elemento herói animado por quadro.
 - **Segurança:** mantenha texto e gráficos dentro da safe area (9:16 →
   ~1080x1420 úteis, centralizados).
+
+### Sincronia legenda laranja ↔ hyperframe
+
+O par que define o estilo: a palavra-chave entra em `#FFB020` **no mesmo frame**
+em que o punch-in começa.
+
+- O punch-in dura o tempo da palavra (150–250 ms); a legenda continua legível
+  depois que o movimento termina.
+- A palavra-chave ganha no máximo 10–15% de escala; o vídeo inteiro, 3–12%.
+- Se a legenda é o herói do quadro, o fundo fica parado.
+- Não sincronize hyperframe em toda palavra: só nas que carregam a promessa
+  (gancho, número, revelação, CTA).
+- Se o corte já tem movimento forte, deixe só o pop da legenda — os dois juntos
+  competem e o olho perde o texto.
+
+```ass
+; pop da palavra-chave: 100% -> 112% -> 100% em 320 ms
+Dialogue: 0,0:00:02.00,0:00:03.20,Hi,,0,0,0,,{\fscx100\fscy100\t(0,160,\fscx112\fscy112)\t(160,320,\fscx100\fscy100)}PALAVRA-CHAVE
+```
 
 ### Receitas (ffmpeg)
 
@@ -458,6 +478,8 @@ Se a plataforma reclamar de áudio, normalize para `-ar 48000 -ac 2`.
 - [ ] Pelo menos um pattern interrupt a cada 2–3 s.
 - [ ] Hyperframes usados com intenção: cortes/punch-ins sincronizados, sem
       tremor excessivo.
+- [ ] Nos destaques, o pop da legenda laranja e o punch-in começam no mesmo
+      frame.
 - [ ] Sem silêncios > 0,5 s (salvo intenção dramática).
 - [ ] Legendas **laranjas** (`#FF8A00`), palavras-chave em laranja claro
       (`#FFB020`), contorno preto e dentro da safe area.
