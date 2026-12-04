@@ -34,6 +34,26 @@ as suposições antes de começar** para o usuário poder corrigir.
 
 ---
 
+## Modo rápido (pedido vago: "deixa viral")
+
+Não interrogue o usuário: assuma os padrões, **declare as suposições em 3
+linhas** e execute nesta ordem.
+
+1. **Ache o gancho** — a frase mais forte do material, mesmo que esteja no fim.
+2. **Monte 30–45 s** — gancho (0–1,5 s) → promessa (até 3 s) → 3 blocos com
+   loops → payoff → CTA.
+3. **Reframe 9:16** — crop no sujeito, olhos no terço superior, sem barras.
+4. **Legenda laranja** — `#FF8A00`, destaque `#FFB020`, 1–3 palavras por bloco.
+5. **Hyperframe médio** — 1 mudança a cada 0,8–2 s, punch-in de 5–8%.
+6. **Animação pontual** — só em número, revelação, contraste e CTA (150–600 ms).
+7. **Áudio** — voz a −14 LUFS, música 12–20 dB abaixo, sem silêncios > 0,5 s.
+8. **Exporte** 1080x1920, H.264, yuv420p, faststart; valide no celular.
+
+> Suposições a declarar: plataforma, duração, tom, cor da marca e nível de
+> hyperframe. Se algo estiver errado, o usuário corrige antes do render final.
+
+---
+
 ## Regras de ouro (TL;DR)
 
 1. **Gancho em até 1,5 s:** sem saudação, sem logo — comece pelo resultado,
@@ -220,6 +240,16 @@ visual: o espectador reconhece o vídeo pelo laranja no feed.
   Nada de sombra pesada. Fundo claro/laranja → use a caixa escura.
 - **Sincronismo:** a palavra entra quando é falada; se houver música, alinhe a
   entrada ao beat.
+- **Velocidade de leitura:** 12–20 caracteres por segundo. Se passar disso,
+  divida em dois blocos — não diminua a fonte.
+- **Quebra semântica:** quebre a linha onde a fala respira, nunca no meio de uma
+  palavra, nome ou expressão.
+- **Destaque com parcimônia:** no máximo 1 palavra-chave por bloco e 1 bloco
+  destacado a cada 2–3. Se tudo é destaque, nada é.
+- **Legenda automática não é entrega:** revise palavra por palavra (nomes,
+  números, gírias e siglas). Erro de legenda destrói autoridade.
+- **Não cubra:** boca, olhos, mãos e produto. Se cobrir, reposicione ou encurte
+  o bloco — nunca sacrifique a leitura.
 - **Sem pontuação visual poluída:** evite emoji, setas e caixas em toda legenda;
   isso é função da animação, não do texto.
 - **Prefira ASS/SRT** para edição e converta para bitmap somente se a plataforma
@@ -301,6 +331,19 @@ leitura da legenda laranja.
 - **Preserve continuidade.** Em falas, mantenha eixo e posição da cabeça
   estáveis.
 - **Um herói por quadro.** Se a legenda é o herói, o resto fica parado.
+
+### Decisão em 3 perguntas (antes de animar)
+
+1. **O que estou destacando?** Se não conseguir nomear em uma palavra, não
+   anime.
+2. **A informação já está clara sem o efeito?** Se sim, o efeito é decoração →
+   corte.
+3. **O quadro já tem movimento?** Então escolha **ou** hyperframe **ou**
+   animação, nunca os dois.
+
+Ordem de prioridade quando houver conflito: **legenda (leitura) > hyperframe
+(ritmo) > animação (ênfase)**. Se a animação compete com a legenda laranja, a
+animação perde.
 
 ### Use animação quando...
 
@@ -484,7 +527,11 @@ Se a plataforma reclamar de áudio, normalize para `-ar 48000 -ac 2`.
 - [ ] Legendas **laranjas** (`#FF8A00`), palavras-chave em laranja claro
       (`#FFB020`), contorno preto e dentro da safe area.
 - [ ] Nenhuma legenda com mais de 2 linhas ou tempo ilegível.
-- [ ] Áudio em ~-14 LUFS, música abaixo da voz, sem clipes.
+- [ ] Nenhum bloco de legenda acima de ~20 caracteres/s e quebras semânticas
+      corretas.
+- [ ] O primeiro frame já comunica o tema (sem logo, sem preto, sem "oi").
+- [ ] Hyperframes não cobrem boca/olhos nem cortam a palavra em destaque.
+- [ ] Áudio em ~-14 LUFS, música abaixo da voz, sem clipes nem clipping.
 - [ ] Animações têm propósito, duração curta e não competem entre si.
 - [ ] Enquadramento vertical preenche a tela (sem barras pretas).
 - [ ] Payoff entrega o que a promessa anunciou.
@@ -542,3 +589,61 @@ Ao finalizar, entregue:
 4. **Versões para teste A/B**: pelo menos 2 ganchos alternativos sugeridos.
 5. **Métricas a acompanhar**: retenção em 3 s, % assistido até o fim,
    compartilhamentos e salvamentos.
+
+---
+
+## 12. Prompts prontos (copie e adapte)
+
+Use estes comandos para acionar a skill sem escrever o brief inteiro.
+
+**Edição completa:**
+
+```
+Edite [arquivo] para Reels/Shorts 9:16, 30–45 s, seguindo a skill editor-viral:
+gancho em até 1,5 s, promessa até 3 s, legendas laranjas #FF8A00 (destaque
+#FFB020), hyperframes no nível médio sincronizados à fala/beat e animações
+curtas só em números, revelações e CTA. Remova silêncios e repetições,
+normalize a voz e entregue o mp4 final + 2 ganchos alternativos.
+```
+
+**Só legenda:**
+
+```
+Gere a legenda ASS da skill editor-viral para [arquivo]: laranja #FF8A00,
+palavra-chave em #FFB020, Montserrat bold, contorno preto 5 px, 1–3 palavras
+por bloco, 12–20 caracteres/s, dentro da safe area de 1080x1920. Revise nomes
+e números e queime no vídeo.
+```
+
+**Só hyperframes:**
+
+```
+Aplique hyperframes nível médio no corte [arquivo], seguindo editor-viral:
+punch-in de 5–8% e cortes secos a cada 0,8–2 s, sempre na palavra ou no beat.
+Não mexa na legenda laranja e não empilhe efeitos. Entregue o plano de cortes
+com timestamps antes de renderizar.
+```
+
+**Só animações:**
+
+```
+Marque e aplique animações de 150–600 ms nos pontos de número, revelação,
+contraste e CTA de [arquivo], seguindo editor-viral. Um elemento herói por
+quadro, ease-out na entrada, sem competir com a legenda. Liste cada animação
+com timestamp e justificativa.
+```
+
+---
+
+## 13. Glossário rápido
+
+| Termo | Significado |
+|---|---|
+| **Gancho** | Primeiros 1,5 s que decidem se o espectador fica. |
+| **Loop aberto** | Pergunta ou informação incompleta que prende a atenção. |
+| **Pattern interrupt** | Mudança visual/sonora que "reseta" o cérebro. |
+| **Hyperframe** | Corte/micro-movimento rápido (punch-in, A/B, zoom pop) para dar ritmo. |
+| **Punch-in** | Zoom súbito de 3–12% que aproxima o sujeito. |
+| **Safe area** | Zona visível sem a interface da plataforma (~10% topo, ~15% base). |
+| **Payoff** | Entrega do que a promessa do início anunciou. |
+| **CTA** | Chamada única para uma ação específica. |
