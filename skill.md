@@ -134,6 +134,19 @@ planeje o reframe vertical (§3) antes de cortar.
 00:38–00:42    CTA            uma ação só + texto na tela
 ```
 
+### Primeiro frame e capa
+
+O primeiro frame é a miniatura do feed e o teste mais barato de viralidade.
+
+- **Rosto + texto curto:** sujeito visível, expressão legível e 3–6 palavras de
+  texto laranja. Sem logo, sem preto, sem cartão de abertura.
+- **Contraste imediato:** o frame precisa ser entendido em 0,3 s no tamanho de
+  um selo. Se não dá para ler, aumente o texto ou simplifique.
+- **Promessa visível:** o texto do primeiro frame deve ser a mesma promessa dos
+  primeiros 1,5 s de fala. Não prometa no texto algo que o vídeo não entrega.
+- **Teste A/B:** gere 2 primeiros frames (ex.: "resultado" vs. "erro") e troque
+  só o primeiro segundo. É o teste de maior impacto por menor esforço.
+
 ### Banco de ganchos (adapte à fala real)
 
 - **Resultado primeiro:** "Foi assim que eu [resultado] em [tempo]."
@@ -207,6 +220,27 @@ ffmpeg -i in.mp4 -vf \
 
 > Se o crop cortar a fala/ação, mantenha o plano original e use cortes A/B com
 > close — não sacrifique a informação para caber no formato.
+
+### 3.2 B-roll e pattern interrupt visual
+
+B-roll não é enfeite: é o que impede o vídeo de virar "cabeça falando" por 40 s.
+Use como pattern interrupt, não como colagem aleatória.
+
+- **Quando cortar para B-roll:** substantivo abstrato ("processo", "resultado"),
+  lista, transição de bloco, ou quando a fala descreve algo que o espectador
+  precisa *ver*.
+- **Quando NÃO cortar:** na frase mais forte do gancho, no payoff e em qualquer
+  momento em que a expressão facial vende a emoção. Rosto > stock.
+- **Duração:** 0,8–2,5 s por plano. B-roll curto demais pisca; longo demais
+  esfria o ritmo.
+- **Continuidade:** o B-roll entra e sai no mesmo ponto de ação (match cut) ou
+  no beat. Evite transição chamativa entre rosto e B-roll: o corte seco basta.
+- **Legenda por cima:** o B-roll continua embaixo da legenda laranja. Se o fundo
+  for claro ou poluído, reforce o contorno preto ou use a caixa escura a ~70%.
+- **Direção de olhar:** B-roll deve apontar para o que a fala acabou de dizer.
+  Se não ilustra, corte.
+- **Regra de 1:** no máximo um B-roll entre dois trechos de fala; não transforme
+  o vídeo em montagem de banco de imagens.
 
 ---
 
@@ -321,6 +355,31 @@ dar energia, especialmente em vídeos falados, podcasts, tutoriais e hooks.
 
 Nunca ultrapasse o nível médio em frases longas: movimento demais destrói a
 leitura da legenda laranja.
+
+### Mapa de hyperframes (planeje antes de renderizar)
+
+Hyperframe bom é hyperframe **marcado**. Antes de abrir o render, monte uma
+tabela única com todos os movimentos do vídeo. Se você não consegue dizer por
+que cada um existe, ele não entra.
+
+| Tempo | Fala / evento | Tipo de hyperframe | Intensidade | Duração | Sincronizado com |
+|---|---|---|---|---|---|
+| 00:00.0 | gancho | punch-in + corte seco | 8% | 300 ms | 1ª palavra |
+| 00:04.2 | "o erro é..." | corte A/B | 6% | 400 ms | pausa removida |
+| 00:09.8 | número | pop de escala | 10% | 250 ms | palavra-chave |
+| 00:18.5 | virada | jump cut + zoom-out | 5% | 350 ms | beat forte |
+| 00:31.0 | CTA | push-in lento | 5% | 600 ms | entrada do texto |
+
+Regras do mapa:
+
+- **Um movimento por linha.** Nunca empilhe dois tipos no mesmo timestamp.
+- **Cadência média:** 1 mudança a cada 0,8–2 s; em trecho denso, 1 a cada 2–3 s.
+- **Abertura e fechamento:** o primeiro hyperframe vem junto com a 1ª palavra;
+  o último acompanha o CTA, não o deixa órfão.
+- **Continuidade:** punch-ins consecutivos devem variar (entra/sai, A/B, escala),
+  senão o olho percebe o padrão e o efeito morre.
+- **Render em 2 passes:** primeiro corte + legenda; só depois hyperframe e
+  animação. Assim você nunca perde legibilidade por causa de movimento.
 
 **Regras de hyperframe:**
 - **Corte com intenção.** Cada frame-change deve coincidir com palavra, beat,
@@ -519,10 +578,13 @@ Se a plataforma reclamar de áudio, normalize para `-ar 48000 -ac 2`.
 - [ ] Gancho surge em ≤ 1,5 s e não é logo/saudação.
 - [ ] Promessa clara até 3 s.
 - [ ] Pelo menos um pattern interrupt a cada 2–3 s.
+- [ ] Mapa de hyperframes fechado: cada movimento tem timestamp, tipo,
+      intensidade e justificativa.
 - [ ] Hyperframes usados com intenção: cortes/punch-ins sincronizados, sem
       tremor excessivo.
 - [ ] Nos destaques, o pop da legenda laranja e o punch-in começam no mesmo
       frame.
+- [ ] B-roll ilustra a fala, dura 0,8–2,5 s e não cobre a legenda laranja.
 - [ ] Sem silêncios > 0,5 s (salvo intenção dramática).
 - [ ] Legendas **laranjas** (`#FF8A00`), palavras-chave em laranja claro
       (`#FFB020`), contorno preto e dentro da safe area.
@@ -573,8 +635,9 @@ Use como metas heurísticas, não como verdades absolutas:
 | Retenção no fim | > 25–35% | encurte o vídeo ou melhore o payoff |
 | Salvamentos + compartilhamentos | crescimento constante | falta utilidade/emoção ou CTA fraco |
 
-Sempre entregue **2 ganchos alternativos** para teste A/B. Mudar só o primeiro
-segundo costuma ser o teste de maior impacto.
+Sempre entregue **2 ganchos alternativos** e **2 primeiros frames/capas** para
+teste A/B. Mudar só o primeiro segundo (ou só a capa) costuma ser o teste de
+maior impacto por menor custo de produção.
 
 ---
 
@@ -586,7 +649,8 @@ Ao finalizar, entregue:
 2. **Arquivo final**: caminho do vídeo exportado.
 3. **Decisões de edição**: cortes principais, ritmo, hyperframes e animações
    aplicadas (e por quê) e confirmação de que as legendas estão em laranja.
-4. **Versões para teste A/B**: pelo menos 2 ganchos alternativos sugeridos.
+4. **Versões para teste A/B**: pelo menos 2 ganchos alternativos e 2 primeiros
+   frames/capas sugeridos.
 5. **Métricas a acompanhar**: retenção em 3 s, % assistido até o fim,
    compartilhamentos e salvamentos.
 
