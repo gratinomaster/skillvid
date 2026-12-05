@@ -56,7 +56,7 @@ as suposições antes de começar** para o usuário poder corrigir.
 - **§1 Antes de editar** — brief e suposições.
 - **§2 Os 6 princípios da viralidade** — estrutura, primeiro frame, banco de ganchos.
 - **§3 Workflow de edição** — ordem de execução, reframe 9:16 e B-roll.
-- **§4 Legendas laranjas** — paleta, regras e ASS pronto.
+- **§4 Legendas laranjas** — paleta, regras, zona segura, karaokê e ASS pronto.
 - **§5 Animações e hyperframes** — quando animar, mapa, receitas ffmpeg.
 - **§6 Áudio** — voz, música, ducking e silêncios.
 - **§7 Exportação** — presets por plataforma.
@@ -355,6 +355,62 @@ ffmpeg -i cut.mp4 -vf "ass=legenda.ass:fontsdir=./fonts" \
 > `#FF8A00` → `&H00008AFF`. Em `drawtext`/ffmpeg use `0xFF8A00` (RGB).
 > `\r` volta ao estilo base; use `{\r}` no fim de um trecho com override.
 
+### 4.1 Zona segura (não cubra a interface)
+
+```
+1080 x 1920 (9:16)
+┌────────────────────────┐  0 px
+│   ~10% livres no topo  │  ← @usuário, status, busca
+│                        │
+│      área útil         │  ← rosto/sujeito e B-roll
+│      ~1080 x 1420      │
+│                        │
+│   LEGENDA LARANJA      │  ← terço inferior, 1–2 linhas
+│                        │
+│   ~15% livres na base  │  ← CTA, nome da música, botões
+└────────────────────────┘  1920 px
+```
+
+Regra prática: a legenda mora entre **62% e 80% da altura**. Abaixo de ~85% já
+encosta na interface do Reels/TikTok; acima de ~55% começa a cobrir a boca.
+
+### 4.2 Estilo karaokê laranja (destaque palavra a palavra)
+
+O karaokê é o acabamento que mais "vende" legenda viral: a palavra acende em
+laranja claro exatamente quando é falada. Use no bloco atual, nunca na tela
+inteira.
+
+- **Base:** laranja apagado `#B35F00` (`&H00005FB3`) para o texto ainda não falado.
+- **Destaque:** laranja claro `#FFB020` (`&H0020B0FF`) para a palavra no ar.
+- **Contorno preto fixo**, sem caixa (a não ser em fundo claro).
+- **1–3 palavras por bloco**; o bloco termina quando a fala termina.
+
+```ass
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: Karaoke,Montserrat,68,&H0020B0FF,&H00005FB3,&H000D0D0D,&H80000000,-1,1,5,0,2,60,60,300,1
+
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+; \k = duração em centésimos de segundo (cs). A soma dos \k = duração do bloco.
+Dialogue: 0,0:00:02.00,0:00:03.10,Karaoke,,0,0,0,,{\k25}ESSA {\k35}DICA {\k50}MUDA
+```
+
+- `\k` = troca seca · `\kf` = preenchimento em varredura · `\ko` = só contorno.
+- Gere os tempos por palavra com Whisper/WhisperX (`--word_timestamps True`,
+  saída JSON) e converta para `\k` (cs = segundos × 100).
+- Sem timestamp por palavra? Estime proporcionalmente ao número de caracteres
+  e revise na mão — nunca entregue karaokê dessincronizado.
+- O karaokê **não substitui** o destaque de palavra-chave: em blocos com número
+  ou promessa, use `#FFB020` + pop e deixe o karaokê desligado.
+
 ---
 
 ## 5. Animações e hyperframes — quando sim, quando não
@@ -623,6 +679,8 @@ Se a plataforma reclamar de áudio, normalize para `-ar 48000 -ac 2`.
 - [ ] Nenhuma legenda com mais de 2 linhas ou tempo ilegível.
 - [ ] Nenhum bloco de legenda acima de ~20 caracteres/s e quebras semânticas
       corretas.
+- [ ] Se houver karaokê: a palavra acende no frame falado e a soma dos `\k`
+      fecha a duração do bloco (sem sobra nem atraso).
 - [ ] O primeiro frame já comunica o tema (sem logo, sem preto, sem "oi").
 - [ ] Hyperframes não cobrem boca/olhos nem cortam a palavra em destaque.
 - [ ] Áudio em ~-14 LUFS, música abaixo da voz, sem clipes nem clipping.
@@ -709,6 +767,15 @@ Gere a legenda ASS da skill editor-viral para [arquivo]: laranja #FF8A00,
 palavra-chave em #FFB020, Montserrat bold, contorno preto 5 px, 1–3 palavras
 por bloco, 12–20 caracteres/s, dentro da safe area de 1080x1920. Revise nomes
 e números e queime no vídeo.
+```
+
+**Só karaokê laranja:**
+
+```
+Gere a legenda ASS karaokê da skill editor-viral para [arquivo], com word-level
+timestamps: base laranja apagado #B35F00, palavra falada em #FFB020, contorno
+preto 5 px, Montserrat bold, 1–3 palavras por bloco, na zona segura de
+1080x1920. Revise nomes e números e queime no vídeo.
 ```
 
 **Só hyperframes:**
