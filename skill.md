@@ -20,6 +20,23 @@ O estilo padrão combina **legendas laranjas** e **hyperframes**: cortes e
 micro-movimentos rápidos, sincronizados com fala/beat, que mantêm a tela viva
 sem virar ruído.
 
+## Visão geral em 30 segundos
+
+Os valores abaixo são os padrões fixos da skill. Só mude com um motivo.
+
+| Item | Valor padrão |
+|---|---|
+| Formato | 1080x1920 (9:16), 30 fps |
+| Duração | 30–45 s |
+| Gancho | ≤ 1,5 s (resultado, erro ou pergunta) |
+| Promessa | ≤ 3 s |
+| Legenda | `#FF8A00` · destaque `#FFB020` · contorno `#0D0D0D` |
+| Fonte | Montserrat/Inter/Anton bold, 60–76 px, 1–3 palavras por bloco |
+| Hyperframe | nível médio: 1 mudança a cada 0,8–2 s, punch-in 5–8% |
+| Animação | 150–600 ms, 1 elemento herói por quadro |
+| Áudio | voz a −14 LUFS/TP −1,5 dB; música 12–20 dB abaixo |
+| Export | H.264, yuv420p, faststart, AAC 160k/48 kHz |
+
 ## Como usar esta skill (copie e cole)
 
 > Edite `[arquivo]` para Reels/Shorts em 9:16, 30–45 s seguindo a skill
@@ -31,6 +48,21 @@ sem virar ruído.
 
 Se o pedido for só "deixar viral", adote os padrões da tabela da §1 e **declare
 as suposições antes de começar** para o usuário poder corrigir.
+
+## Mapa do documento
+
+- **Modo rápido** — o que fazer quando o pedido é vago.
+- **Regras de ouro** — os 5 não negociáveis + árvore de decisão.
+- **§1 Antes de editar** — brief e suposições.
+- **§2 Os 6 princípios da viralidade** — estrutura, primeiro frame, banco de ganchos.
+- **§3 Workflow de edição** — ordem de execução, reframe 9:16 e B-roll.
+- **§4 Legendas laranjas** — paleta, regras e ASS pronto.
+- **§5 Animações e hyperframes** — quando animar, mapa, receitas ffmpeg.
+- **§6 Áudio** — voz, música, ducking e silêncios.
+- **§7 Exportação** — presets por plataforma.
+- **§8 Checklist final** — antes de entregar.
+- **§9 Erros comuns** · **§10 Métricas** · **§11 Formato da resposta**.
+- **§12 Prompts prontos** · **§13 Glossário**.
 
 ---
 
