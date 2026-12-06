@@ -5,8 +5,8 @@ description: >-
   maximizar retenção, cliques e compartilhamentos. Cobre gancho, ritmo, cortes,
   legendas laranjas, áudio, animações com propósito e hyperframes. Use sempre
   que o usuário pedir para editar, cortar, "deixar viral", fazer um reel/short,
-  criar legendas dinâmicas, adicionar animações, transições, hyperframes ou
-  efeitos em um vídeo.
+  criar legendas dinâmicas/laranjas, adicionar animações, transições, hyperframes
+  ou efeitos em um vídeo.
 ---
 
 # Editor de Vídeo Viral
