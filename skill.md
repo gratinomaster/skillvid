@@ -57,7 +57,8 @@ as suposições antes de começar** para o usuário poder corrigir.
 - **§2 Os 6 princípios da viralidade** — estrutura, primeiro frame, banco de ganchos.
 - **§3 Workflow de edição** — ordem de execução, reframe 9:16 e B-roll.
 - **§4 Legendas laranjas** — paleta, regras, zona segura, karaokê e ASS pronto.
-- **§5 Animações e hyperframes** — quando animar, mapa, receitas ffmpeg.
+- **§5 Animações e hyperframes** — quando animar, orçamento de movimento,
+  biblioteca, mapa e receitas ffmpeg.
 - **§6 Áudio** — voz, música, ducking e silêncios.
 - **§7 Exportação** — presets por plataforma.
 - **§8 Checklist final** — antes de entregar.
@@ -479,6 +480,22 @@ Regras do mapa:
   estáveis.
 - **Um herói por quadro.** Se a legenda é o herói, o resto fica parado.
 
+### Orçamento de movimento (quanto é "necessário")
+
+Estes números são **teto**, não meta. Movimento demais é o erro mais comum de
+quem tenta "deixar viral".
+
+| Janela | Hyperframes (nível médio) | Animações | Herói do quadro |
+|---|---|---|---|
+| 0–3 s (gancho) | 1–2 | no máximo 1 | legenda **ou** rosto |
+| cada 10 s | 5–10 | 1–2 | 1 por quadro |
+| 3 s finais (CTA) | 1 | no máximo 1 | CTA |
+
+- **Cena já tem movimento?** Reduza o hyperframe; não some movimento a
+  movimento.
+- **Fala densa?** Troque animação por corte seco: menos estímulo, mais leitura.
+- **Não sabe qual palavra/emoção a animação destaca?** É decoração → corte.
+
 ### Decisão em 3 perguntas (antes de animar)
 
 1. **O que estou destacando?** Se não conseguir nomear em uma palavra, não
@@ -522,6 +539,29 @@ animação perde.
 - **Intensidade:** no máximo um elemento herói animado por quadro.
 - **Segurança:** mantenha texto e gráficos dentro da safe area (9:16 →
   ~1080x1420 úteis, centralizados).
+
+### Biblioteca de hyperframes (escolha um, sempre)
+
+| Nome | Como fazer | Quando | Duração |
+|---|---|---|---|
+| **Punch-in** | zoom 105–108% e volta | gancho, palavra-chave | 4–8 frames |
+| **Snap zoom** | corte seco para 110–112% | revelação, número | instantâneo |
+| **Jump cut** | remover 0,2–0,5 s de pausa e emendar | fala contínua | 1 frame |
+| **A/B** | alternar plano aberto/fechado | podcast, tutorial | 0,8–2 s |
+| **Push-in lento** | 100% → 105% | CTA, emoção | 600–1000 ms |
+| **Flash frame** | 1–2 frames claros (branco/laranja) | beat forte | 1–2 frames |
+| **Shake** | deslocamento 3–5 px | erro, mito, contraste | 150–250 ms |
+| **Whip pan fake** | slide + blur direcional | troca de bloco | 4–8 frames |
+| **Speed ramp** | 1,05–1,25x na fala densa | ritmo | trecho inteiro |
+| **Pop de texto** | 90% → 110% → 100% | palavra-chave, CTA | 250–400 ms |
+
+Regras da biblioteca:
+
+- **Um por vez.** Nunca combine punch-in + shake + flash na mesma janela.
+- **Varie.** Punch-ins consecutivos iguais viram padrão previsível; alterne com
+  corte seco e A/B.
+- **O corte seco é o hyperframe mais barato e mais eficaz.** Na dúvida, corte.
+- **Sem blur exagerado.** Whip pan fake é 4–8 frames; acima de 10 vira borrão.
 
 ### Sincronia legenda laranja ↔ hyperframe
 
@@ -617,7 +657,9 @@ desenhado), renderize o elemento em PNG com fundo transparente e anime com
   voz for sobreposta à música.
 - **Sem clipes:** detecte com `silencedetect` e remova.
 - **Efeitos:** whoosh na transição, "pop" no texto, tick no contador — um por
-  evento, volume baixo.
+  evento. **Som do hyperframe:** whoosh curto (80–150 ms) antes do corte, pop
+  (30–60 ms) no texto, a −18/−24 dB, nunca acima da voz. Se o efeito for
+  genérico, prefira corte seco sem som.
 - **Beat:** se houver música, marque o BPM e alinhe cortes/hyperframes aos
   batimentos fortes. Não corte em todo beat: só nos que sustentam a fala.
 
@@ -688,6 +730,12 @@ Se a plataforma reclamar de áudio, normalize para `-ar 48000 -ac 2`.
 - [ ] Enquadramento vertical preenche a tela (sem barras pretas).
 - [ ] Payoff entrega o que a promessa anunciou.
 - [ ] CTA único e específico, escrito e falado.
+- [ ] **Teste do mudo:** dá para entender a história e a promessa só pela
+      legenda laranja?
+- [ ] **Teste de 0,3 s:** o primeiro frame é legível em tamanho de miniatura?
+- [ ] **Teste de 10 s:** em qualquer ponto do vídeo, algo muda na tela?
+- [ ] **Orçamento de movimento** (§5) respeitado: nenhum efeito compete com a
+      legenda no mesmo frame.
 - [ ] Exportado em H.264/yuv420p, testado no celular em tela cheia:
 
       ```bash
