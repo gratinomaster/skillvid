@@ -37,6 +37,26 @@ Os valores abaixo são os padrões fixos da skill. Só mude com um motivo.
 | Áudio | voz a −14 LUFS/TP −1,5 dB; música 12–20 dB abaixo |
 | Export | H.264, yuv420p, faststart, AAC 160k/48 kHz |
 
+## Contrato de execução (leia antes de editar)
+
+1. **Descubra as ferramentas antes de prometer render.** Rode
+   `command -v ffmpeg ffprobe whisper`.
+   - Com `ffmpeg`/`ffprobe`: execute a edição de verdade.
+   - Sem eles: **não finja** que renderizou. Entregue o pacote de edição — plano
+     de cortes (EDL), legenda `.ass`, mapa de hyperframes/animações e comandos
+     prontos para o usuário rodar.
+2. **Nunca invente conteúdo.** Legenda = o que foi falado; números, nomes e
+   promessas vêm da fonte. Se não deu para ouvir/entender, marque `[?]` e peça
+   confirmação em vez de chutar.
+3. **Não destrua a fonte.** Trabalhe em cópias (`*_edit.mp4`) e nunca
+   sobrescreva o arquivo original.
+4. **Declare as suposições** (plataforma, duração, tom, identidade e nível de
+   hyperframe) em até 3 linhas antes de editar.
+5. **Entregue sempre:** 1 vídeo final (ou pacote de edição), 2 ganchos
+   alternativos e 2 capas/primeiros frames para teste A/B.
+6. **Conflito com o pedido:** se o usuário pedir algo que reduz retenção (ex.:
+   legenda branca), avise o custo em uma frase e siga a escolha explícita dele.
+
 ## Como usar esta skill (copie e cole)
 
 > Edite `[arquivo]` para Reels/Shorts em 9:16, 30–45 s seguindo a skill
@@ -51,6 +71,8 @@ as suposições antes de começar** para o usuário poder corrigir.
 
 ## Mapa do documento
 
+- **Contrato de execução** — verdade, cópias de trabalho e o que fazer sem
+  ferramentas.
 - **Modo rápido** — o que fazer quando o pedido é vago.
 - **Regras de ouro** — os 5 não negociáveis + árvore de decisão.
 - **§1 Antes de editar** — brief e suposições.
@@ -319,6 +341,8 @@ visual: o espectador reconhece o vídeo pelo laranja no feed.
   o bloco — nunca sacrifique a leitura.
 - **Sem pontuação visual poluída:** evite emoji, setas e caixas em toda legenda;
   isso é função da animação, não do texto.
+- **Vídeo sem fala:** a "legenda" vira texto-chave (3–6 palavras) sincronizado
+  à ação ou ao beat; não invente uma transcrição que não existe.
 - **Prefira ASS/SRT** para edição e converta para bitmap somente se a plataforma
   não renderizar.
 
@@ -619,9 +643,9 @@ ffmpeg -i in.mp4 -vf \
 "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='VIRAL':fontsize=96:fontcolor=0xFF8A00:x='(w-text_w)/2':y='h*0.62-(t-1)*120':alpha='if(lt(t,1),0,if(lt(t,1.3),(t-1)/0.3,if(gt(t,2.2),max(0,1-(t-2.2)/0.3),1)))':enable='between(t,1,2.5)'" \
 out.mp4
 
-# Contador de 0 a 100 em 1 s (o enable limita a contagem)
+# Contador de 0 a 100 em 1 s (o enable limita a contagem; (t-3) zera no início)
 ffmpeg -i in.mp4 -vf \
-"drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='%{eif\\:t*100\\:d}':fontsize=110:fontcolor=0xFFB020:x='(w-text_w)/2':y='(h-text_h)/2':enable='between(t,3,4)'" \
+"drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='%{eif\\:min(100\\,(t-3)*100)\\:d}':fontsize=110:fontcolor=0xFFB020:x='(w-text_w)/2':y='(h-text_h)/2':enable='between(t,3,4)'" \
 out.mp4
 
 # Shake sutil (erro/contraste) — use com moderação
@@ -655,6 +679,9 @@ desenhado), renderize o elemento em PNG com fundo transparente e anime com
 - **Voz:** `loudnorm` alvo **I=-14 LUFS, TP=-1.5 dB, LRA=11** (padrão redes).
 - **Música:** 12–20 dB abaixo da voz; use `sidechaincompress` (ducking) se a
   voz for sobreposta à música.
+- **Licença:** use faixa royalty-free/licenciada; não embuta música protegida em
+  conteúdo comercial. Se o usuário fornecer a faixa, assuma que ele tem os
+  direitos e não troque sem avisar.
 - **Sem clipes:** detecte com `silencedetect` e remova.
 - **Efeitos:** whoosh na transição, "pop" no texto, tick no contador — um por
   evento. **Som do hyperframe:** whoosh curto (80–150 ms) antes do corte, pop
@@ -667,13 +694,17 @@ desenhado), renderize o elemento em PNG com fundo transparente e anime com
 # medir loudness (two-pass)
 ffmpeg -i in.mp4 -af "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json" -f null -
 
-# aplicar com valores medidos (substitua os measured_*)
-ffmpeg -i in.mp4 -af "loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=-22.1:measured_TP=-3.2:measured_LRA=8.0:measured_thresh=-32.4:offset=-0.5:linear=true" out.mp4
+# aplicar com valores medidos (substitua os measured_*; não reencode o vídeo)
+ffmpeg -i in.mp4 -af "loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=-22.1:measured_TP=-3.2:measured_LRA=8.0:measured_thresh=-32.4:offset=-0.5:linear=true" \
+-c:v copy -c:a aac -b:a 192k out.mp4
 
-# ducking da música pela voz
+# ducking da música pela voz (música ~15 dB abaixo; asplit evita usar a voz 2x)
 ffmpeg -i voice.wav -i music.mp3 -filter_complex \
-"[1:a][0:a]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=250[m];[0:a][m]amix=inputs=2:duration=first[a]" \
--map 0:v -map "[a]" -c:v copy out.mp4
+"[0:a]asplit=2[voice][sc];[1:a]volume=-15dB[music];[music][sc]sidechaincompress=threshold=0.03:ratio=8:attack=15:release=300[duck];[voice][duck]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]" \
+-map "[a]" -c:a aac -b:a 192k mix.m4a
+
+# mux do mix com o vídeo, sem reencodar a imagem
+ffmpeg -i edit.mp4 -i mix.m4a -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest out.mp4
 
 # detectar silêncios
 ffmpeg -i in.mp4 -af "silencedetect=noise=-35dB:d=0.4" -f null - 2> silencios.txt
@@ -791,6 +822,10 @@ Ao finalizar, entregue:
    frames/capas sugeridos.
 5. **Métricas a acompanhar**: retenção em 3 s, % assistido até o fim,
    compartilhamentos e salvamentos.
+
+> **Sem `ffmpeg` no ambiente:** troque o item 2 por **pacote de edição** (EDL
+> com timestamps, `legenda.ass`, mapa de hyperframes/animações e comandos de
+> render) e diga explicitamente que o vídeo ainda não foi renderizado.
 
 ---
 
