@@ -74,6 +74,7 @@ as suposições antes de começar** para o usuário poder corrigir.
 - **Contrato de execução** — verdade, cópias de trabalho e o que fazer sem
   ferramentas.
 - **Modo rápido** — o que fazer quando o pedido é vago.
+- **Pipeline completo** — do arquivo bruto ao mp4, em 6 etapas executáveis.
 - **Regras de ouro** — os 5 não negociáveis + árvore de decisão.
 - **§1 Antes de editar** — brief e suposições.
 - **§2 Os 6 princípios da viralidade** — estrutura, primeiro frame, banco de ganchos.
@@ -106,6 +107,54 @@ linhas** e execute nesta ordem.
 
 > Suposições a declarar: plataforma, duração, tom, cor da marca e nível de
 > hyperframe. Se algo estiver errado, o usuário corrige antes do render final.
+
+---
+
+## Pipeline completo (do bruto ao mp4)
+
+Execute na ordem e **grave sempre um arquivo novo** (`rough`, `vertical`,
+`legendado`, `hyperframes`, `final`) — nunca sobrescreva a fonte. Se faltar uma
+ferramenta, pare na etapa correspondente e entregue o pacote de edição (EDL +
+`legenda.ass` + mapa de hyperframes/animações) em vez de fingir render.
+
+```bash
+# 0) Sonda + transcrição com timestamps por palavra
+ffprobe -v error -show_entries \
+  format=duration:stream=codec_type,width,height,r_frame_rate -of json in.mp4
+whisper in.mp4 --model small --output_format json \
+  --word_timestamps True --language pt
+
+# 1) Corte bruto: só cortes e ordem (valide a história antes de estilizar)
+#    cortes.txt = uma linha "file 'trechoNN.mp4'" por trecho, na ordem do EDL.
+#    Se os trechos tiverem codecs diferentes, reencode em vez de -c copy.
+ffmpeg -f concat -safe 0 -i cortes.txt -c copy rough.mp4
+
+# 2) Reframe 9:16 (crop seguindo o sujeito; ajuste x/y se ele se deslocar)
+ffmpeg -i rough.mp4 -vf \
+  "crop=ih*9/16:ih:(iw-ih*9/16)/2:0,scale=1080:1920,setsar=1" \
+  -c:a copy vertical.mp4
+
+# 3) Legenda laranja (§4) queimada — ainda sem hyperframe
+ffmpeg -i vertical.mp4 -vf "ass=legenda.ass:fontsdir=./fonts" \
+  -c:v libx264 -crf 19 -preset medium -pix_fmt yuv420p \
+  -c:a copy legendado.mp4
+
+# 4) Hyperframes/animações marcados no mapa (§5) — em passe separado
+ffmpeg -i legendado.mp4 -vf \
+  "scale=2160:3840,zoompan=z='if(between(ot,1.0,1.2),1+0.08*sin(PI*(ot-1.0)/0.2),1)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30" \
+  -c:v libx264 -crf 19 -preset medium -pix_fmt yuv420p \
+  -c:a copy hyperframes.mp4
+
+# 5) Áudio (§6): voz a -14 LUFS + música 12-20 dB abaixo com ducking -> mix.m4a
+#    Mux final copia a imagem já codificada (sem 2ª geração) e aplica faststart:
+ffmpeg -i hyperframes.mp4 -i mix.m4a -map 0:v -map 1:a \
+  -c:v copy -movflags +faststart \
+  -c:a aac -b:a 160k -ar 48000 -ac 2 final.mp4
+```
+
+**Regra dos 2 passes:** primeiro corte + legenda; só depois hyperframe e
+animação. Assim nenhum movimento destrói a leitura do texto laranja. Confirme
+com `ffprobe` no `final.mp4` antes de entregar (§8).
 
 ---
 
