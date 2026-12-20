@@ -3,7 +3,7 @@ name: editor-viral
 description: >-
   Orienta a edição de vídeos curtos e verticais (TikTok, Reels, Shorts) para
   maximizar retenção, cliques e compartilhamentos. Cobre gancho, ritmo, cortes,
-  legendas laranjas, áudio, animações com propósito e hyperframes. Use sempre
+  legendas laranjas, áudio, animações só quando necessárias e hyperframes. Use sempre
   que o usuário pedir para editar, cortar, "deixar viral", fazer um reel/short,
   criar legendas dinâmicas/laranjas, adicionar animações, transições, hyperframes
   ou efeitos em um vídeo.
@@ -19,6 +19,17 @@ Se não aumenta, corte.
 O estilo padrão combina **legendas laranjas** e **hyperframes**: cortes e
 micro-movimentos rápidos, sincronizados com fala/beat, que mantêm a tela viva
 sem virar ruído.
+
+### Assinatura fixa (preferências do usuário)
+
+1. **Legenda sempre laranja** — `#FF8A00` por padrão, `#FFB020` na palavra-chave,
+   contorno preto. Outra cor só se o usuário pedir explicitamente (avise o custo
+   de identidade/leitura em uma frase e siga a escolha dele).
+2. **Hyperframes são o ritmo padrão** — nível médio (1 mudança a cada 0,8–2 s),
+   marcados em um mapa com timestamp, tipo e justificativa antes de renderizar.
+3. **Animação só quando necessária** — apenas em número, revelação, contraste,
+   direção de olhar ou CTA; 150–600 ms, um elemento herói por quadro. Se a
+   informação já está clara ou a cena já se move, **não anime**.
 
 ## Visão geral em 30 segundos
 
