@@ -56,6 +56,9 @@ Os valores abaixo são os padrões fixos da skill. Só mude com um motivo.
    - Sem eles: **não finja** que renderizou. Entregue o pacote de edição — plano
      de cortes (EDL), legenda `.ass`, mapa de hyperframes/animações e comandos
      prontos para o usuário rodar.
+   - Em editor não-linear (CapCut/Premiere/Resolve), aplique os mesmos parâmetros
+     da §5.1; a ordem das camadas é a mesma: movimento no vídeo, texto fixo por
+     cima.
 2. **Nunca invente conteúdo.** Legenda = o que foi falado; números, nomes e
    promessas vêm da fonte. Se não deu para ouvir/entender, marque `[?]` e peça
    confirmação em vez de chutar.
@@ -92,7 +95,7 @@ as suposições antes de começar** para o usuário poder corrigir.
 - **§3 Workflow de edição** — ordem de execução, reframe 9:16 e B-roll.
 - **§4 Legendas laranjas** — paleta, regras, zona segura, karaokê e ASS pronto.
 - **§5 Animações e hyperframes** — quando animar, orçamento de movimento,
-  biblioteca, mapa e receitas ffmpeg.
+  biblioteca, mapa, receitas ffmpeg e versão para NLE (§5.1).
 - **§6 Áudio** — voz, música, ducking e silêncios.
 - **§7 Exportação** — presets por plataforma.
 - **§8 Checklist final** — antes de entregar.
@@ -124,7 +127,7 @@ linhas** e execute nesta ordem.
 ## Pipeline completo (do bruto ao mp4)
 
 Execute na ordem e **grave sempre um arquivo novo** (`rough`, `vertical`,
-`legendado`, `hyperframes`, `final`) — nunca sobrescreva a fonte. Se faltar uma
+`motion`, `legendado`, `final`) — nunca sobrescreva a fonte. Se faltar uma
 ferramenta, pare na etapa correspondente e entregue o pacote de edição (EDL +
 `legenda.ass` + mapa de hyperframes/animações) em vez de fingir render.
 
@@ -145,27 +148,29 @@ ffmpeg -i rough.mp4 -vf \
   "crop=ih*9/16:ih:(iw-ih*9/16)/2:0,scale=1080:1920,setsar=1" \
   -c:a copy vertical.mp4
 
-# 3) Legenda laranja (§4) queimada — ainda sem hyperframe
-ffmpeg -i vertical.mp4 -vf "ass=legenda.ass:fontsdir=./fonts" \
-  -c:v libx264 -crf 19 -preset medium -pix_fmt yuv420p \
-  -c:a copy legendado.mp4
-
-# 4) Hyperframes/animações marcados no mapa (§5) — em passe separado
-ffmpeg -i legendado.mp4 -vf \
+# 3) Hyperframes/animações de imagem marcados no mapa (§5) — ANTES da legenda
+ffmpeg -i vertical.mp4 -vf \
   "scale=2160:3840,zoompan=z='if(between(ot,1.0,1.2),1+0.08*sin(PI*(ot-1.0)/0.2),1)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30" \
   -c:v libx264 -crf 19 -preset medium -pix_fmt yuv420p \
-  -c:a copy hyperframes.mp4
+  -c:a copy motion.mp4
+
+# 4) Legenda laranja (§4) queimada por ÚLTIMO: fica fixa na safe area, nítida,
+#    nunca escalada nem cortada por punch-in. O pop da palavra-chave vai no ASS.
+ffmpeg -i motion.mp4 -vf "ass=legenda.ass:fontsdir=./fonts" \
+  -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p \
+  -c:a copy legendado.mp4
 
 # 5) Áudio (§6): voz a -14 LUFS + música 12-20 dB abaixo com ducking -> mix.m4a
 #    Mux final copia a imagem já codificada (sem 2ª geração) e aplica faststart:
-ffmpeg -i hyperframes.mp4 -i mix.m4a -map 0:v -map 1:a \
+ffmpeg -i legendado.mp4 -i mix.m4a -map 0:v -map 1:a \
   -c:v copy -movflags +faststart \
   -c:a aac -b:a 160k -ar 48000 -ac 2 final.mp4
 ```
 
-**Regra dos 2 passes:** primeiro corte + legenda; só depois hyperframe e
-animação. Assim nenhum movimento destrói a leitura do texto laranja. Confirme
-com `ffprobe` no `final.mp4` antes de entregar (§8).
+**Regra dos 2 passes:** primeiro corte/reframe + hyperframes/animações de
+imagem; por último, queime a legenda laranja (com o pop de texto no ASS). Assim
+o texto não escala, não treme e não sai da safe area durante um punch-in.
+Confirme com `ffprobe` no `final.mp4` antes de entregar (§8).
 
 ---
 
@@ -260,7 +265,8 @@ O primeiro frame é a miniatura do feed e o teste mais barato de viralidade.
 - **Promessa visível:** o texto do primeiro frame deve ser a mesma promessa dos
   primeiros 1,5 s de fala. Não prometa no texto algo que o vídeo não entrega.
 - **Teste A/B:** gere 2 primeiros frames (ex.: "resultado" vs. "erro") e troque
-  só o primeiro segundo. É o teste de maior impacto por menor esforço.
+  só o primeiro segundo. É o teste de maior impacto por menor esforço — receita
+  executável na §10.
 
 ### Banco de ganchos (adapte à fala real)
 
@@ -301,15 +307,16 @@ O primeiro frame é a miniatura do feed e o teste mais barato de viralidade.
 4. **Reframe para 9:16 (se a fonte não for vertical).** Enquadre o sujeito, não
    letterbox. Corte a lateral, não esprema a imagem. Veja §3.1.
 
-5. **Ajuste o ritmo.** Aplique o pattern interrupt; remova tudo que não empurra
-   a história. Marque os hyperframes no plano antes de renderizar.
+5. **Ajuste o ritmo e aplique hyperframes/animações de imagem** (§5) — uma
+   mudança por vez, só quando necessário. Marque tudo no mapa antes de renderizar.
 
-6. **Legende.** Legendas são obrigatórias (a maioria assiste sem som). Use
-   laranja conforme §4.
+6. **Escreva e revise a legenda laranja** (§4) — obrigatória (a maioria assiste
+   sem som), mas **queime por último**, depois de todo movimento de câmera.
 
 7. **Trate o áudio.** Voz inteligível, música abaixo da voz, sem clipes (§6).
 
-8. **Adicione animações** seguindo §5 — uma por vez, só quando necessário.
+8. **Queime a legenda e faça o mux final.** Texto fixo na safe area, nítido, com
+   pop sincronizado no ASS.
 
 9. **Exporte e valide.** Confira os primeiros 2 s e o final em tela real de
    celular (§7 e §8).
@@ -551,8 +558,9 @@ Regras do mapa:
   o último acompanha o CTA, não o deixa órfão.
 - **Continuidade:** punch-ins consecutivos devem variar (entra/sai, A/B, escala),
   senão o olho percebe o padrão e o efeito morre.
-- **Render em 2 passes:** primeiro corte + legenda; só depois hyperframe e
-  animação. Assim você nunca perde legibilidade por causa de movimento.
+- **Ordem de render:** corte/reframe → hyperframe e animações de imagem →
+  legenda laranja queimada por último (pop de texto no ASS). O texto fica fixo
+  na safe area e nunca é escalado ou cortado por um punch-in.
 
 **Regras de hyperframe:**
 - **Corte com intenção.** Cada frame-change deve coincidir com palavra, beat,
@@ -732,6 +740,18 @@ desenhado), renderize o elemento em PNG com fundo transparente e anime com
 3. Um único brilho/glow leve, uma vez. Sem loop.
 4. CTA escrito na tela **e** falado; mesma palavra nos dois.
 
+### 5.1 Mesma regra no CapCut / Premiere / Resolve
+
+Sem ffmpeg, a assinatura continua idêntica — só mude a ferramenta:
+
+| Elemento | Configuração |
+|---|---|
+| Legenda laranja | `#FF8A00`, destaque `#FFB020`, contorno preto 4–5 px, bold sem serifa, 60–76 px em 1080x1920, faixa de 62–80% da altura |
+| Hyperframe (punch-in) | keyframe de escala 100 → 104–108% → 100% em 4–12 frames; ease-out na entrada, corte seco na saída; alterne com corte A/B |
+| Animação | 150–600 ms, ease-out, 1 elemento herói por quadro, só em número, revelação, contraste, direção de olhar ou CTA |
+| Ordem das camadas | clipe com movimento embaixo → **camada de texto fixa por cima** (não herde o zoom do clipe) |
+| Áudio / export | voz −14 LUFS, música 12–20 dB abaixo, H.264/yuv420p + AAC 48 kHz |
+
 ---
 
 ## 6. Áudio
@@ -809,6 +829,8 @@ Se a plataforma reclamar de áudio, normalize para `-ar 48000 -ac 2`.
 - [ ] Sem silêncios > 0,5 s (salvo intenção dramática).
 - [ ] Legendas **laranjas** (`#FF8A00`), palavras-chave em laranja claro
       (`#FFB020`), contorno preto e dentro da safe area.
+- [ ] Legenda queimada **depois** dos hyperframes: fica fixa e nítida, sem
+      escalar ou ser cortada por punch-in.
 - [ ] Nenhuma legenda com mais de 2 linhas ou tempo ilegível.
 - [ ] Nenhum bloco de legenda acima de ~20 caracteres/s e quebras semânticas
       corretas.
@@ -868,6 +890,24 @@ Sempre entregue **2 ganchos alternativos** e **2 primeiros frames/capas** para
 teste A/B. Mudar só o primeiro segundo (ou só a capa) costuma ser o teste de
 maior impacto por menor custo de produção.
 
+### Como gerar as variantes A/B (sem refazer o vídeo)
+
+1. **2 capas / primeiros frames:** extraia o frame de abertura de cada gancho e
+   troque só o texto de 3–6 palavras em laranja (ex.: "resultado" vs. "erro"):
+
+   ```bash
+   ffmpeg -ss 0.2 -i final.mp4 -frames:v 1 -q:v 2 capa_A.jpg
+   ffmpeg -ss 0.2 -i hook_B.mp4 -frames:v 1 -q:v 2 capa_B.jpg
+   ```
+
+2. **2 ganchos alternativos:** reordene só os primeiros 0–1,5 s com outra frase
+   forte do material (resultado, erro ou pergunta), mantendo a **mesma promessa**
+   e o **mesmo corpo**. Se a troca mudar a fala, gere `legenda_B.ass` e queime
+   sobre o mesmo `motion.mp4` com o comando da etapa 4 do pipeline — o resto do
+   vídeo não precisa ser renderizado de novo.
+3. **Decisão:** publique A e B com o mesmo corpo e compare a retenção em 3 s;
+   mantenha o vencedor e teste a próxima variante.
+
 ---
 
 ## 11. Formato da resposta ao usuário
@@ -878,8 +918,8 @@ Ao finalizar, entregue:
 2. **Arquivo final**: caminho do vídeo exportado.
 3. **Decisões de edição**: cortes principais, ritmo, hyperframes e animações
    aplicadas (e por quê) e confirmação de que as legendas estão em laranja.
-4. **Versões para teste A/B**: pelo menos 2 ganchos alternativos e 2 primeiros
-   frames/capas sugeridos.
+4. **Versões para teste A/B**: 2 ganchos alternativos e 2 primeiros
+   frames/capas (arquivos ou sugestões, conforme §10).
 5. **Métricas a acompanhar**: retenção em 3 s, % assistido até o fim,
    compartilhamentos e salvamentos.
 
