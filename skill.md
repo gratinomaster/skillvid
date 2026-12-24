@@ -421,8 +421,8 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
-Style: Default,Montserrat,64,&H00008AFF,&H00008AFF,&H000D0D0D,&H80000000,-1,1,5,0,2,60,60,300,1
-Style: Hi,Montserrat,76,&H0020B0FF,&H0020B0FF,&H000D0D0D,&H80000000,-1,1,5,0,2,60,60,300,1
+Style: Default,Montserrat,64,&H00008AFF,&H00008AFF,&H000D0D0D,&H80000000,-1,1,5,0,2,60,60,420,1
+Style: Hi,Montserrat,76,&H0020B0FF,&H0020B0FF,&H000D0D0D,&H80000000,-1,1,5,0,2,60,60,420,1
 
 [Events]
 Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
@@ -480,7 +480,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
-Style: Karaoke,Montserrat,68,&H0020B0FF,&H00005FB3,&H000D0D0D,&H80000000,-1,1,5,0,2,60,60,300,1
+Style: Karaoke,Montserrat,68,&H0020B0FF,&H00005FB3,&H000D0D0D,&H80000000,-1,1,5,0,2,60,60,420,1
 
 [Events]
 Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
@@ -537,10 +537,10 @@ que cada um existe, ele não entra.
 
 | Tempo | Fala / evento | Tipo de hyperframe | Intensidade | Duração | Sincronizado com |
 |---|---|---|---|---|---|
-| 00:00.0 | gancho | punch-in + corte seco | 8% | 300 ms | 1ª palavra |
+| 00:00.0 | gancho | punch-in | 8% | 300 ms | 1ª palavra |
 | 00:04.2 | "o erro é..." | corte A/B | 6% | 400 ms | pausa removida |
 | 00:09.8 | número | pop de escala | 10% | 250 ms | palavra-chave |
-| 00:18.5 | virada | jump cut + zoom-out | 5% | 350 ms | beat forte |
+| 00:18.5 | virada | jump cut | 0,3 s removidos | 1 frame | beat forte |
 | 00:31.0 | CTA | push-in lento | 5% | 600 ms | entrada do texto |
 
 Regras do mapa:
