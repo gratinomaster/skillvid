@@ -368,9 +368,11 @@ Use como pattern interrupt, não como colagem aleatória.
 
 ## 4. Legendas laranjas (o maior fator de retenção)
 
-**Regra fixa: toda legenda é laranja.** Branco é exceção, usado apenas dentro
-de caixa escura quando o laranja não tiver contraste. A cor vira identidade
-visual: o espectador reconhece o vídeo pelo laranja no feed.
+**Regra fixa: toda legenda é laranja.** Se o fundo competir com o laranja,
+primeiro reforce o contorno preto (4–5 px) ou use caixa escura a ~70% — mantendo
+o texto laranja. Branco só entra como último recurso de legibilidade, avisando o
+usuário e seguindo a escolha explícita dele (§ "Assinatura fixa"). A cor vira
+identidade visual: o espectador reconhece o vídeo pelo laranja no feed.
 
 ### Paleta obrigatória
 
