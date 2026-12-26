@@ -43,10 +43,10 @@ Os valores abaixo são os padrões fixos da skill. Só mude com um motivo.
 | Promessa | ≤ 3 s |
 | Legenda | `#FF8A00` · destaque `#FFB020` · contorno `#0D0D0D` |
 | Fonte | Montserrat/Inter/Anton bold, 60–76 px, 1–3 palavras por bloco |
-| Hyperframe | nível médio: 1 mudança a cada 0,8–2 s, punch-in 5–8% |
+| Hyperframe | nível médio: 1 mudança a cada 0,8–2 s, punch-in 5–8% (faixa geral 3–12%) |
 | Animação | 150–600 ms, 1 elemento herói por quadro |
 | Áudio | voz a −14 LUFS/TP −1,5 dB; música 12–20 dB abaixo |
-| Export | H.264, yuv420p, faststart, AAC 160k/48 kHz |
+| Export | H.264, yuv420p, faststart, AAC 192k/48 kHz |
 
 ## Contrato de execução (leia antes de editar)
 
@@ -90,12 +90,13 @@ as suposições antes de começar** para o usuário poder corrigir.
 - **Modo rápido** — o que fazer quando o pedido é vago.
 - **Pipeline completo** — do arquivo bruto ao mp4, em 6 etapas executáveis.
 - **Regras de ouro** — os 5 não negociáveis + árvore de decisão.
-- **§1 Antes de editar** — brief e suposições.
+- **§1 Antes de editar** — brief, suposições e perfil por tipo de conteúdo (§1.1).
 - **§2 Os 6 princípios da viralidade** — estrutura, primeiro frame, banco de ganchos.
 - **§3 Workflow de edição** — ordem de execução, reframe 9:16 e B-roll.
 - **§4 Legendas laranjas** — paleta, regras, zona segura, karaokê e ASS pronto.
 - **§5 Animações e hyperframes** — quando animar, orçamento de movimento,
-  biblioteca, mapa, receitas ffmpeg e versão para NLE (§5.1).
+  biblioteca, mapa, exemplo completo de 35 s, receitas ffmpeg e versão para
+  NLE (§5.1).
 - **§6 Áudio** — voz, música, ducking e silêncios.
 - **§7 Exportação** — presets por plataforma.
 - **§8 Checklist final** — antes de entregar.
@@ -164,7 +165,7 @@ ffmpeg -i motion.mp4 -vf "ass=legenda.ass:fontsdir=./fonts" \
 #    Mux final copia a imagem já codificada (sem 2ª geração) e aplica faststart:
 ffmpeg -i legendado.mp4 -i mix.m4a -map 0:v -map 1:a \
   -c:v copy -movflags +faststart \
-  -c:a aac -b:a 160k -ar 48000 -ac 2 final.mp4
+  -c:a aac -b:a 192k -ar 48000 -ac 2 final.mp4
 ```
 
 **Regra dos 2 passes:** primeiro corte/reframe + hyperframes/animações de
@@ -224,6 +225,21 @@ conseguir corrigir.
 **Checklist de ingest:** confirme fps, resolução, orientação, se o áudio tem
 voz limpa e se há material suficiente para o gancho. Se a fonte for 16:9,
 planeje o reframe vertical (§3) antes de cortar.
+
+### 1.1 Perfil rápido por tipo de conteúdo
+
+Escolha o perfil pelo material recebido e declare-o junto das suposições. A
+assinatura (legenda laranja + hyperframes marcados + animação pontual) não muda;
+muda só a dosagem.
+
+| Tipo de conteúdo | Hyperframe | Animação | Legenda laranja |
+|---|---|---|---|
+| Talking-head / opinião | médio (A/B + punch-in 5–8%) | 0–5 pontuais (número, virada, CTA; ver exemplo em §5) | 1–3 palavras, karaokê opcional |
+| Podcast / entrevista | médio (corte A/B a cada 1–2 s, sem zoom em toda frase) | 1 (revelação ou dado) | bloco curto, sem pop em toda palavra |
+| Tutorial / ensino | leve a médio (punch-in só na etapa e no erro) | 1–3 (número da etapa, seta, reveal) | `#FFB020` no passo e no resultado |
+| Notícia / dado / lista | médio (snap zoom + jump cut no número) | contagem rápida em 300–600 ms | destaque em cada item da lista |
+| Venda / prova social | médio (antes/depois + punch-in no resultado) | 1–2 (prova, preço/CTA) | destaque na promessa e no CTA |
+| Emocional / narrativa | leve (push-in lento, corte seco) | 0–1 (só no payoff) | sem karaokê, bloco mais longo |
 
 ---
 
@@ -628,7 +644,8 @@ animação perde.
 
 - **Entradas:** `ease-out` / leve overshoot (spring). Saídas: `ease-in` rápido.
 - **Micro-animações:** 150–400 ms. Nada de transições de 1 s em vídeo curto.
-- **Punch-in hyperframe:** 100% → 104–112% → 100%, em 4–12 frames.
+- **Punch-in hyperframe:** 100% → 105–108% → 100% (até 112% só no gancho ou
+  numa revelação), em 4–12 frames.
 - **Sincronismo:** case a animação com o beat da música ou com o corte.
 - **Intensidade:** no máximo um elemento herói animado por quadro.
 - **Segurança:** mantenha texto e gráficos dentro da safe area (9:16 →
@@ -675,6 +692,29 @@ em que o punch-in começa.
 ; pop da palavra-chave: 100% -> 112% -> 100% em 320 ms
 Dialogue: 0,0:00:02.00,0:00:03.20,Hi,,0,0,0,,{\fscx100\fscy100\t(0,160,\fscx112\fscy112)\t(160,320,\fscx100\fscy100)}PALAVRA-CHAVE
 ```
+
+### Exemplo completo de 35 s (referência de calibragem)
+
+Use como gabarito de dosagem para um talking-head de opinião: **1 mudança a
+cada 1–2 s**, **5 animações pontuais** e **legenda laranja fixa por cima** de
+todo o movimento. A fala é ilustrativa — na edição real, cada linha vem da
+transcrição revisada (§2 e §4).
+
+| Tempo | Bloco / fala | Legenda laranja (`#FF8A00` / `#FFB020`) | Hyperframe | Animação / som |
+|---|---|---|---|---|
+| 0.0–1.5 | gancho: "Você está editando errado" | `VOCÊ ERROU` (`Hi`) | punch-in 8% em 0.0 (1ª palavra) + corte seco 0.9 | whoosh 100 ms; sem animação |
+| 1.5–3.0 | promessa: "em 30 s dobra a retenção" | `EM 30 S` · `DOBRA RETENÇÃO` | corte A/B em 1.5 | contagem `30` em 350 ms (número) |
+| 3.0–8.0 | erro 1: começo com silêncio | `SILÊNCIO` · `MATA O GANCHO` | jump cut 4.2 (0,3 s removidos) + A/B 6.2 | nenhuma (fala densa) |
+| 8.0–14.0 | erro 2: primeiro frame fraco | `PRIMEIRO FRAME` · `DECIDE` | punch-in 6% em 8.0 + snap zoom 11.3 | seta desenhada 300 ms (direção de olhar) |
+| 14.0–21.0 | acerto: legenda laranja e hyperframe | `LEGENDAS` · `LARANJA` · `UM POR VEZ` | A/B 15.2 · corte/pop 16.9 · jump cut 18.7 | pop `#FFB020` em `LARANJA` em 16.9, no mesmo frame do corte |
+| 21.0–28.0 | demonstração no corte real | `CORTE NO BEAT` · `SEM EXAGERO` | corte seco 21.0 · punch-in 7% 24.4 · jump cut 26.2 | nenhuma (cena já se move) |
+| 28.0–32.0 | payoff: antes e depois | `ANTES` · `DEPOIS` | jump cut 28.0 + zoom-out leve 30.2 | wipe reveal 400 ms |
+| 32.0–35.0 | CTA: "salva e testa hoje" | `SALVA E TESTA` | push-in 5% em 32.0 | pop 400 ms + 1 glow; CTA falado = escrito |
+
+> Conferência do exemplo: 16 mudanças visuais em 35 s (média ~1 a cada 2 s),
+> 5 animações pontuais (número, direção de olhar, palavra-chave, revelação e CTA),
+> nenhum frame com dois efeitos, e a legenda laranja queimada **depois** do
+> movimento, sempre na faixa de 62–80% da altura.
 
 ### Receitas (ffmpeg)
 
@@ -749,7 +789,7 @@ Sem ffmpeg, a assinatura continua idêntica — só mude a ferramenta:
 | Elemento | Configuração |
 |---|---|
 | Legenda laranja | `#FF8A00`, destaque `#FFB020`, contorno preto 4–5 px, bold sem serifa, 60–76 px em 1080x1920, faixa de 62–80% da altura |
-| Hyperframe (punch-in) | keyframe de escala 100 → 104–108% → 100% em 4–12 frames; ease-out na entrada, corte seco na saída; alterne com corte A/B |
+| Hyperframe (punch-in) | keyframe de escala 100 → 105–108% → 100% em 4–12 frames; ease-out na entrada, corte seco na saída; alterne com corte A/B |
 | Animação | 150–600 ms, ease-out, 1 elemento herói por quadro, só em número, revelação, contraste, direção de olhar ou CTA |
 | Ordem das camadas | clipe com movimento embaixo → **camada de texto fixa por cima** (não herde o zoom do clipe) |
 | Áudio / export | voz −14 LUFS, música 12–20 dB abaixo, H.264/yuv420p + AAC 48 kHz |
@@ -808,7 +848,7 @@ ffmpeg -i in.mp4 -af "silencedetect=noise=-35dB:d=0.4" -f null - 2> silencios.tx
 ffmpeg -i edit.mp4 \
 -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p \
 -profile:v high -level 4.2 -movflags +faststart \
--c:a aac -b:a 160k -ar 48000 -ac 2 out.mp4
+-c:a aac -b:a 192k -ar 48000 -ac 2 out.mp4
 ```
 
 Sempre use `-pix_fmt yuv420p` e `-movflags +faststart` para compatibilidade.
