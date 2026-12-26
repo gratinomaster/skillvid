@@ -51,11 +51,13 @@ Os valores abaixo são os padrões fixos da skill. Só mude com um motivo.
 ## Contrato de execução (leia antes de editar)
 
 1. **Descubra as ferramentas antes de prometer render.** Rode
-   `command -v ffmpeg ffprobe whisper`.
+   `command -v ffmpeg ffprobe whisper` e `fc-list | grep -iE 'montserrat|inter|anton'`
+   (a fonte bold precisa existir para o ASS não cair numa fallback fina; se
+   faltar, coloque o `.ttf` em `./fonts` e use `fontsdir=./fonts`).
    - Com `ffmpeg`/`ffprobe`: execute a edição de verdade.
    - Sem eles: **não finja** que renderizou. Entregue o pacote de edição — plano
      de cortes (EDL), legenda `.ass`, mapa de hyperframes/animações e comandos
-     prontos para o usuário rodar.
+     prontos para o usuário rodar (modelo logo abaixo do pipeline).
    - Em editor não-linear (CapCut/Premiere/Resolve), aplique os mesmos parâmetros
      da §5.1; a ordem das camadas é a mesma: movimento no vídeo, texto fixo por
      cima.
@@ -88,7 +90,8 @@ as suposições antes de começar** para o usuário poder corrigir.
 - **Contrato de execução** — verdade, cópias de trabalho e o que fazer sem
   ferramentas.
 - **Modo rápido** — o que fazer quando o pedido é vago.
-- **Pipeline completo** — do arquivo bruto ao mp4, em 6 etapas executáveis.
+- **Pipeline completo** — do arquivo bruto ao mp4, em 6 etapas executáveis, e o
+  pacote de edição (4 arquivos) quando não há ffmpeg.
 - **Regras de ouro** — os 5 não negociáveis + árvore de decisão.
 - **§1 Antes de editar** — brief, suposições e perfil por tipo de conteúdo (§1.1).
 - **§2 Os 6 princípios da viralidade** — estrutura, primeiro frame, banco de ganchos.
@@ -172,6 +175,32 @@ ffmpeg -i legendado.mp4 -i mix.m4a -map 0:v -map 1:a \
 imagem; por último, queime a legenda laranja (com o pop de texto no ASS). Assim
 o texto não escala, não treme e não sai da safe area durante um punch-in.
 Confirme com `ffprobe` no `final.mp4` antes de entregar (§8).
+
+### Pacote de edição (quando não há ffmpeg)
+
+Sem ferramenta de render, entregue **4 arquivos** no lugar do mp4 e diga
+explicitamente que o vídeo ainda não foi renderizado:
+
+1. `cortes.edl` — ordem final, com entrada/saída na fonte e motivo de cada trecho:
+
+   ```
+   # arquivo   in       out      motivo
+   in.mp4      00:12.4  00:14.0  gancho (frase mais forte do material)
+   in.mp4      00:02.1  00:05.3  promessa
+   in.mp4      00:31.0  00:37.8  corpo / payoff
+   ```
+
+   Se for usar `ffmpeg -f concat` depois, gere `cortes.txt` com os trechos
+   recortados na mesma ordem (um `file 'trechoNN.mp4'` por linha).
+2. `legenda.ass` — paleta laranja da §4, revisada palavra por palavra contra a
+   transcrição (nomes, números e gírias).
+3. `mapa_hyperframes.md` — tabela da §5 (tempo, fala/evento, tipo, intensidade,
+   duração, sincronia) + lista das animações pontuais com justificativa.
+4. `comandos.sh` — pipeline das etapas 0–5 acima, com os timestamps reais do EDL
+   e do mapa já substituídos, pronto para rodar onde houver ffmpeg.
+
+> Sem render, nunca escreva "vídeo final pronto": escreva "pacote de edição
+> pronto para renderizar" e liste os 4 arquivos entregues (§11).
 
 ---
 
@@ -589,6 +618,9 @@ Regras do mapa:
 - **Preserve continuidade.** Em falas, mantenha eixo e posição da cabeça
   estáveis.
 - **Um herói por quadro.** Se a legenda é o herói, o resto fica parado.
+- **Identidade laranja.** Em flash, pop de texto e brilho de CTA, use `#FFB020`
+  em vez de branco puro — o efeito reforça a assinatura visual em vez de
+  diluí-la.
 
 ### Orçamento de movimento (quanto é "necessário")
 
@@ -660,7 +692,7 @@ animação perde.
 | **Jump cut** | remover 0,2–0,5 s de pausa e emendar | fala contínua | 1 frame |
 | **A/B** | alternar plano aberto/fechado | podcast, tutorial | 0,8–2 s |
 | **Push-in lento** | 100% → 105% | CTA, emoção | 600–1000 ms |
-| **Flash frame** | 1–2 frames claros (branco/laranja) | beat forte | 1–2 frames |
+| **Flash frame** | 1–2 frames claros, preferencialmente `#FFB020` em baixa opacidade (mantém a identidade laranja) | beat forte | 1–2 frames |
 | **Shake** | deslocamento 3–5 px | erro, mito, contraste | 150–250 ms |
 | **Whip pan fake** | slide + blur direcional | troca de bloco | 4–8 frames |
 | **Speed ramp** | 1,05–1,25x na fala densa | ritmo | trecho inteiro |
