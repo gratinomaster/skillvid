@@ -155,7 +155,7 @@ ffmpeg -f concat -safe 0 -i cortes.txt -c copy rough.mp4
 
 # 2) Reframe 9:16 (crop seguindo o sujeito; ajuste x/y se ele se deslocar)
 ffmpeg -i rough.mp4 -vf \
-  "crop=ih*9/16:ih:(iw-ih*9/16)/2:0,scale=1080:1920,setsar=1" \
+  "crop='trunc(ih*9/16/2)*2':ih:'(iw-ow)/2':0,scale=1080:1920,setsar=1" \
   -c:a copy vertical.mp4
 
 # 3) Hyperframes/animações de imagem marcados no mapa (§5) — ANTES da legenda
@@ -387,7 +387,7 @@ O primeiro frame é a miniatura do feed e o teste mais barato de viralidade.
 ```bash
 # crop central para 9:16 (ajuste x/y para seguir o sujeito)
 ffmpeg -i in.mp4 -vf \
-  "crop=ih*9/16:ih:(iw-ih*9/16)/2:0,scale=1080:1920,setsar=1" \
+  "crop='trunc(ih*9/16/2)*2':ih:'(iw-ow)/2':0,scale=1080:1920,setsar=1" \
   -c:a copy vertical.mp4
 ```
 
