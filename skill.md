@@ -7,6 +7,7 @@ description: >-
   que o usuário pedir para editar, cortar, "deixar viral", fazer um reel/short,
   criar legendas dinâmicas/laranjas, adicionar animações, transições, hyperframes
   ou efeitos em um vídeo.
+argument-hint: "[arquivo] [plataforma] [duração-alvo]"
 ---
 
 # Editor de Vídeo Viral
@@ -67,7 +68,12 @@ Os valores abaixo são os padrões fixos da skill. Só mude com um motivo.
 3. **Não destrua a fonte.** Trabalhe em cópias (`*_edit.mp4`) e nunca
    sobrescreva o arquivo original.
 4. **Declare as suposições** (plataforma, duração, tom, identidade e nível de
-   hyperframe) em até 3 linhas antes de editar.
+   hyperframe) em até 3 linhas antes de editar, usando o modelo:
+
+   > `Plataforma: Reels/Shorts 9:16 · Duração alvo: 35 s · Tom: energético e limpo.`
+   > `Identidade: legenda laranja #FF8A00 (destaque #FFB020), sem logo de abertura.`
+   > `Hyperframes: nível médio (1 mudança a cada 0,8–2 s), animação só em número, revelação, contraste, direção de olhar ou CTA.`
+
 5. **Entregue sempre:** 1 vídeo final (ou pacote de edição), 2 ganchos
    alternativos e 2 capas/primeiros frames para teste A/B.
 6. **Conflito com o pedido:** se o usuário pedir algo que reduz retenção (ex.:
@@ -650,6 +656,16 @@ quem tenta "deixar viral".
 Ordem de prioridade quando houver conflito: **legenda (leitura) > hyperframe
 (ritmo) > animação (ênfase)**. Se a animação compete com a legenda laranja, a
 animação perde.
+
+**Exemplos de decisão (faça / não faça):**
+
+| Fala / cena | Decisão | Por quê |
+|---|---|---|
+| "Em 30 segundos você dobra a retenção" | contagem `30` em 350 ms + `#FFB020`, sem zoom no vídeo | número é o herói; legenda laranja faz o resto |
+| Frase densa de 8 s sobre um rosto parado | só corte seco / jump cut a cada 1–2 s, **sem animação** | animação competiria com a leitura |
+| Cena de ação rápida com o mesmo dado | corte no beat e legenda laranja limpa, **sem efeito extra** | o quadro já se move |
+| "Não faça isso" → "faça assim" | 1 shake de 200 ms no erro **ou** 1 wipe de 400 ms na revelação | um elemento herói por quadro, nunca os dois |
+| "Salva e testa hoje" | pop de 400 ms no CTA + glow único | fecha com uma ação só, falada e escrita |
 
 ### Use animação quando...
 
