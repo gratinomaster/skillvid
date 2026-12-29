@@ -159,6 +159,8 @@ ffmpeg -i rough.mp4 -vf \
   -c:a copy vertical.mp4
 
 # 3) Hyperframes/animações de imagem marcados no mapa (§5) — ANTES da legenda
+#    SUBSTITUA 1.0/1.2 pelos timestamps reais de cada linha de mapa_hyperframes.md;
+#    para vários punch-ins, encadeie expressões if/between ou rode por trecho.
 ffmpeg -i vertical.mp4 -vf \
   "scale=2160:3840,zoompan=z='if(between(ot,1.0,1.2),1+0.08*sin(PI*(ot-1.0)/0.2),1)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30" \
   -c:v libx264 -crf 19 -preset medium -pix_fmt yuv420p \
@@ -453,6 +455,9 @@ identidade visual: o espectador reconhece o vídeo pelo laranja no feed.
   divida em dois blocos — não diminua a fonte.
 - **Quebra semântica:** quebre a linha onde a fala respira, nunca no meio de uma
   palavra, nome ou expressão.
+- **Caixa:** caixa alta em gancho, número e destaque (mais impacto laranja em
+  miniatura); caixa baixa em frases explicativas longas (lê mais rápido). Nunca
+  misture os dois estilos dentro do mesmo bloco.
 - **Destaque com parcimônia:** no máximo 1 palavra-chave por bloco e 1 bloco
   destacado a cada 2–3. Se tudo é destaque, nada é.
 - **Legenda automática não é entrega:** revise palavra por palavra (nomes,
