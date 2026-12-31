@@ -32,6 +32,11 @@ sem virar ruído.
    direção de olhar ou CTA; 150–600 ms, um elemento herói por quadro. Se a
    informação já está clara ou a cena já se move, **não anime**.
 
+> Diferença que norteia toda a edição: **hyperframe é ritmo** (muda o enquadramento
+> para o olho não desligar, em cadência média); **animação é ênfase** (aponta para
+> uma informação específica, só quando ela pede destaque). Ritmo sempre, ênfase
+> com parcimônia — nunca os dois disputando o mesmo quadro.
+
 ## Visão geral em 30 segundos
 
 Os valores abaixo são os padrões fixos da skill. Só mude com um motivo.
@@ -489,6 +494,7 @@ ScaledBorderAndShadow: yes
 Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
 Style: Default,Montserrat,64,&H00008AFF,&H00008AFF,&H000D0D0D,&H80000000,-1,1,5,0,2,60,60,420,1
 Style: Hi,Montserrat,76,&H0020B0FF,&H0020B0FF,&H000D0D0D,&H80000000,-1,1,5,0,2,60,60,420,1
+Style: Caixa,Montserrat,64,&H00008AFF,&H00008AFF,&H000D0D0D,&H4D0D0D0D,-1,3,0,0,2,60,60,420,1
 
 [Events]
 Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
@@ -505,6 +511,9 @@ ffmpeg -i cut.mp4 -vf "ass=legenda.ass:fontsdir=./fonts" \
 > Memória ASS: a cor é `&HAABBGGRR` (alpha, azul, verde, vermelho). Para
 > `#FF8A00` → `&H00008AFF`. Em `drawtext`/ffmpeg use `0xFF8A00` (RGB).
 > `\r` volta ao estilo base; use `{\r}` no fim de um trecho com override.
+> No alpha do ASS, `00` = opaco e `FF` = transparente: o estilo `Caixa`
+> (`BorderStyle=3`, `BackColour=&H4D0D0D0D`) entrega a caixa preta a ~70%
+> mantendo o texto laranja legível em fundos claros ou poluídos.
 
 ### 4.1 Zona segura (não cubra a interface)
 
