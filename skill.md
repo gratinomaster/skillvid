@@ -203,7 +203,8 @@ explicitamente que o vídeo ainda não foi renderizado:
 2. `legenda.ass` — paleta laranja da §4, revisada palavra por palavra contra a
    transcrição (nomes, números e gírias).
 3. `mapa_hyperframes.md` — tabela da §5 (tempo, fala/evento, tipo, intensidade,
-   duração, sincronia) + lista das animações pontuais com justificativa.
+   duração, sincronia e justificativa) + lista das animações pontuais com
+   justificativa.
 4. `comandos.sh` — pipeline das etapas 0–5 acima, com os timestamps reais do EDL
    e do mapa já substituídos, pronto para rodar onde houver ffmpeg.
 
@@ -600,16 +601,18 @@ Hyperframe bom é hyperframe **marcado**. Antes de abrir o render, monte uma
 tabela única com todos os movimentos do vídeo. Se você não consegue dizer por
 que cada um existe, ele não entra.
 
-| Tempo | Fala / evento | Tipo de hyperframe | Intensidade | Duração | Sincronizado com |
-|---|---|---|---|---|---|
-| 00:00.0 | gancho | punch-in | 8% | 300 ms | 1ª palavra |
-| 00:04.2 | "o erro é..." | corte A/B | 6% | 400 ms | pausa removida |
-| 00:09.8 | número | pop de escala | 10% | 250 ms | palavra-chave |
-| 00:18.5 | virada | jump cut | 0,3 s removidos | 1 frame | beat forte |
-| 00:31.0 | CTA | push-in lento | 5% | 600 ms | entrada do texto |
+| Tempo | Fala / evento | Tipo de hyperframe | Intensidade | Duração | Sincronizado com | Por quê |
+|---|---|---|---|---|---|---|
+| 00:00.0 | gancho | punch-in | 8% | 300 ms | 1ª palavra | prender no 1º frame |
+| 00:04.2 | "o erro é..." | corte A/B | 6% | 400 ms | pausa removida | marcar a virada, cortar respiração |
+| 00:09.8 | número | pop de escala | 10% | 250 ms | palavra-chave | dar peso ao dado |
+| 00:18.5 | virada | jump cut | 0,3 s removidos | 1 frame | beat forte | mudar de bloco sem perder ritmo |
+| 00:31.0 | CTA | push-in lento | 5% | 600 ms | entrada do texto | fechar com foco na ação única |
 
 Regras do mapa:
 
+- **Justificativa em uma frase.** Se não der para dizer o que o movimento
+  acrescenta à retenção ou à clareza, ele não entra.
 - **Um movimento por linha.** Nunca empilhe dois tipos no mesmo timestamp.
 - **Cadência média:** 1 mudança a cada 0,8–2 s; em trecho denso, 1 a cada 2–3 s.
 - **Abertura e fechamento:** o primeiro hyperframe vem junto com a 1ª palavra;
