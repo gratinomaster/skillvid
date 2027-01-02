@@ -158,9 +158,10 @@ whisper in.mp4 --model small --output_format json \
 #    Se os trechos tiverem codecs diferentes, reencode em vez de -c copy.
 ffmpeg -f concat -safe 0 -i cortes.txt -c copy rough.mp4
 
-# 2) Reframe 9:16 (crop seguindo o sujeito; ajuste x/y se ele se deslocar)
+# 2) Reframe 9:16 (preenche a tela; para seguir o sujeito, use crop com x/y em
+#    keyframes ou troque por blur lateral quando o crop cortar informação)
 ffmpeg -i rough.mp4 -vf \
-  "crop='trunc(ih*9/16/2)*2':ih:'(iw-ow)/2':0,scale=1080:1920,setsar=1" \
+  "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1" \
   -c:a copy vertical.mp4
 
 # 3) Hyperframes/animações de imagem marcados no mapa (§5) — ANTES da legenda
@@ -393,7 +394,12 @@ O primeiro frame é a miniatura do feed e o teste mais barato de viralidade.
   caso, desfocado + sujeito nítido, nunca barras pretas.
 
 ```bash
-# crop central para 9:16 (ajuste x/y para seguir o sujeito)
+# preencher 9:16 sem barras (funciona para 16:9, 4:3, 1:1 e vertical alto)
+ffmpeg -i in.mp4 -vf \
+  "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1" \
+  -c:a copy vertical.mp4
+
+# crop central clássico (fonte mais larga que 9:16; ajuste x/y para seguir o sujeito)
 ffmpeg -i in.mp4 -vf \
   "crop='trunc(ih*9/16/2)*2':ih:'(iw-ow)/2':0,scale=1080:1920,setsar=1" \
   -c:a copy vertical.mp4
@@ -461,9 +467,9 @@ identidade visual: o espectador reconhece o vídeo pelo laranja no feed.
   divida em dois blocos — não diminua a fonte.
 - **Quebra semântica:** quebre a linha onde a fala respira, nunca no meio de uma
   palavra, nome ou expressão.
-- **Caixa:** caixa alta em gancho, número e destaque (mais impacto laranja em
-  miniatura); caixa baixa em frases explicativas longas (lê mais rápido). Nunca
-  misture os dois estilos dentro do mesmo bloco.
+- **Capitalização:** caixa alta em gancho, número e destaque (mais impacto
+  laranja em miniatura); caixa baixa em frases explicativas longas (lê mais
+  rápido). Nunca misture os dois estilos dentro do mesmo bloco.
 - **Destaque com parcimônia:** no máximo 1 palavra-chave por bloco e 1 bloco
   destacado a cada 2–3. Se tudo é destaque, nada é.
 - **Legenda automática não é entrega:** revise palavra por palavra (nomes,
